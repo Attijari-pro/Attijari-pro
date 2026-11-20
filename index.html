@@ -64,7 +64,7 @@
         <div class="bg-white rounded-3xl py-8 px-10 shadow-2xl flex flex-col items-center justify-center min-w-[220px] mx-4 animate-fadeIn">
             <!-- Icône de chargement personnalisée type Arc -->
             <svg class="w-10 h-10 text-appRed mb-5 animate-spin-custom" fill="none" viewBox="0 0 24 24">
-                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 3a9 9 0 0 1 9 9"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 3a9 9 0 0 1 9 9"></path>
             </svg>
             <span class="text-base font-extrabold text-gray-900 tracking-tight">Chargement ...</span>
         </div>
@@ -336,7 +336,7 @@
             <!-- CONTENEUR SCROLLABLE HORIZONTAL -->
             <div class="flex overflow-x-auto space-x-4 pb-4 no-scrollbar snap-x snap-mandatory">
                 
-                <!-- Carte 1 : Compte Chèque Pro (Solde à 0,22 MAD) -->
+                <!-- Carte 1 : Compte Chèque Pro -->
                 <div onclick="switchTab('comptes')" class="min-w-[320px] sm:min-w-[350px] flex-1 bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden cursor-pointer hover:shadow-md transition snap-start">
                     <div class="bg-gradient-to-r from-[#eb5545] to-[#d63333] p-5 text-white relative">
                         <div class="flex justify-between items-start">
@@ -347,8 +347,8 @@
                         <p class="text-sm font-mono font-medium tracking-wider mt-0.5">00713N300400592</p>
                     </div>
                     <div class="p-5 bg-white flex justify-end items-center">
-                        <span class="solde-val text-2xl font-black text-gray-900 tracking-tight flex items-baseline">
-                            0,<span class="text-xs text-gray-600 font-bold ml-0.5 -translate-y-2 inline-block">22 MAD</span>
+                        <span class="solde-val text-2xl font-black text-red-600 tracking-tight flex items-baseline">
+                            - 322,<span class="text-xs text-red-600 font-bold ml-0.5 -translate-y-2 inline-block">51 Dh</span>
                         </span>
                     </div>
                 </div>
@@ -604,7 +604,7 @@
                 <svg id="toggle-eye-icon-cheque" onclick="toggleMaskSoldes()" class="w-4 h-4 text-appRed cursor-pointer" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
             </div>
 
-            <!-- Carte Compte Chèque (Solde à 0,22 MAD) -->
+            <!-- Carte Compte Chèque -->
             <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-5 mb-6 relative">
                 <div class="flex justify-between items-start">
                     <div>
@@ -614,8 +614,8 @@
                     <button class="text-appRed font-bold text-xl px-1">⋮</button>
                 </div>
                 <div class="mt-4 text-left">
-                    <span class="solde-val text-3xl font-black text-gray-900 tracking-tight flex items-baseline">
-                        0,<span class="text-sm text-gray-600 font-bold ml-0.5 -translate-y-2 inline-block">22 MAD</span>
+                    <span class="solde-val text-3xl font-black text-red-600 tracking-tight flex items-baseline">
+                        - 322,<span class="text-sm text-red-600 font-bold ml-0.5 -translate-y-2 inline-block">51 Dh</span>
                     </span>
                 </div>
             </div>
@@ -2002,8 +2002,8 @@
             </div>
             
             <div class="space-y-3">
-                <!-- Option 1 : Compte Chèque (Solde à 0,22 MAD) -->
-                <div onclick="selectionnerCompte('compte-cheque', 'Compte chèque', '000713N300400592', '0,22 MAD')" class="border border-gray-200 rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
+                <!-- Option 1 : Compte Chèque -->
+                <div onclick="selectionnerCompte('compte-cheque', 'Compte chèque', '000713N300400592', '- 322,51 Dh')" class="border border-gray-200 rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5">
                         <div class="w-11 h-11 rounded-xl bg-appRed text-white flex items-center justify-center font-bold text-sm">C</div>
                         <div>
@@ -2011,7 +2011,7 @@
                             <p class="text-xs text-gray-400 font-mono">000713N300400592</p>
                         </div>
                     </div>
-                    <span class="text-xs font-bold text-green-600 bg-green-50 px-2.5 py-1 rounded-full">0,22 MAD</span>
+                    <span class="text-xs font-bold text-red-600 bg-red-50 px-2.5 py-1 rounded-full">- 322,51 Dh</span>
                 </div>
 
                 <!-- Option 2 : Compte Professionnel -->
