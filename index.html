@@ -347,8 +347,8 @@
                         <p class="text-sm font-mono font-medium tracking-wider mt-0.5">00713N300400592</p>
                     </div>
                     <div class="p-5 bg-white flex justify-end items-center">
-                        <span class="solde-val text-2xl font-black text-red-600 tracking-tight flex items-baseline">
-                            - 322,<span class="text-xs text-red-600 font-bold ml-0.5 -translate-y-2 inline-block">51 Dh</span>
+                        <span class="solde-val text-2xl font-black text-gray-900 tracking-tight flex items-baseline">
+                            5,<span class="text-xs text-gray-600 font-bold ml-0.5 -translate-y-2 inline-block">71 dh</span>
                         </span>
                     </div>
                 </div>
@@ -614,8 +614,8 @@
                     <button class="text-appRed font-bold text-xl px-1">⋮</button>
                 </div>
                 <div class="mt-4 text-left">
-                    <span class="solde-val text-3xl font-black text-red-600 tracking-tight flex items-baseline">
-                        - 322,<span class="text-sm text-red-600 font-bold ml-0.5 -translate-y-2 inline-block">51 Dh</span>
+                    <span class="solde-val text-3xl font-black text-gray-900 tracking-tight flex items-baseline">
+                        5,<span class="text-sm text-gray-600 font-bold ml-0.5 -translate-y-2 inline-block">71 dh</span>
                     </span>
                 </div>
             </div>
@@ -2248,7 +2248,7 @@
             
             <div class="space-y-3">
                 <!-- Option 1 : Compte Chèque -->
-                <div onclick="selectionnerCompte('compte-cheque', 'Compte chèque', '000713N300400592', '- 322,51 Dh')" class="border border-gray-200 rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
+                <div onclick="selectionnerCompte('compte-cheque', 'Compte chèque', '000713N300400592', '5,71 dh')" class="border border-gray-200 rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5">
                         <div class="w-11 h-11 rounded-xl bg-appRed text-white flex items-center justify-center font-bold text-sm">C</div>
                         <div>
@@ -2256,7 +2256,7 @@
                             <p class="text-xs text-gray-400 font-mono">000713N300400592</p>
                         </div>
                     </div>
-                    <span class="text-xs font-bold text-red-600 bg-red-50 px-2.5 py-1 rounded-full">- 322,51 Dh</span>
+                    <span class="text-xs font-bold text-gray-900 bg-gray-100 px-2.5 py-1 rounded-full">5,71 dh</span>
                 </div>
 
                 <!-- Option 2 : Compte Professionnel -->
@@ -2508,7 +2508,7 @@
             const btnTraites = document.getElementById('btn-virements-traites');
             const btnPlanif = document.getElementById('btn-virements-planif');
             const btnPerm = document.getElementById('btn-virements-perm');
-            
+
             const contTraites = document.getElementById('content-virements-traites');
             const contPlanif = document.getElementById('content-virements-planif');
             const contPerm = document.getElementById('content-virements-perm');
@@ -2555,184 +2555,208 @@
                     el.dataset.originalHtml = el.innerHTML;
                 }
                 if (soldesMasques) {
-                    el.innerHTML = `<span class="text-xl font-bold text-gray-500">•••••</span>`;
+                    el.innerHTML = `<span class="text-xl tracking-widest text-gray-500">••••••</span>`;
                 } else {
                     el.innerHTML = el.dataset.originalHtml;
                 }
             });
         }
 
-        function switchAppView(viewId) {
-            document.querySelectorAll('.app-view').forEach(view => view.classList.remove('active'));
-            document.getElementById('view-' + viewId).classList.add('active');
-        }
-
         function switchAppViewWithLoading(viewId) {
             showLoading(() => {
-                switchAppView(viewId);
+                document.querySelectorAll('.app-view').forEach(v => v.classList.remove('active'));
+                document.getElementById('view-' + viewId).classList.add('active');
+                if(viewId === 'attijari-secure') {
+                    resetPin();
+                }
             });
         }
 
         function toggleCompteModal() {
-            const modal = document.getElementById('modal-choix-compte');
-            modal.classList.toggle('hidden');
+            document.getElementById('modal-choix-compte').classList.toggle('hidden');
         }
 
-        function selectionnerCompte(type, titre, rib, solde) {
+        function selectionnerCompte(type, title, rib, solde) {
             selectedCompteType = type;
-            document.getElementById('emetteur-title').innerText = titre;
+            document.getElementById('emetteur-title').innerText = title;
             document.getElementById('emetteur-rib').innerText = rib;
             document.getElementById('emetteur-solde').innerText = solde;
 
             const iconBg = document.getElementById('emetteur-icon-bg');
-            const soldeEl = document.getElementById('emetteur-solde');
-            const warningBanner = document.getElementById('dgi-warning-banner');
-            const btnContinuer = document.getElementById('btn-continuer');
+            const dgiBanner = document.getElementById('dgi-warning-banner');
+            const soldeText = document.getElementById('emetteur-solde');
 
             if (type === 'compte-pro') {
                 iconBg.className = "w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0";
                 iconBg.innerText = "P";
-                soldeEl.className = "text-sm font-extrabold text-blue-600 mt-1";
-                warningBanner.classList.remove('hidden');
-                btnContinuer.className = "w-full bg-gray-200 text-gray-400 font-extrabold py-4 rounded-2xl text-[15px] cursor-not-allowed transition";
-                btnContinuer.disabled = true;
+                soldeText.className = "text-sm font-extrabold text-blue-600 mt-1";
+                dgiBanner.classList.remove('hidden');
             } else {
                 iconBg.className = "w-11 h-11 rounded-xl bg-appRed text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0";
                 iconBg.innerText = "C";
-                soldeEl.className = "text-sm font-extrabold text-red-600 mt-1";
-                warningBanner.classList.add('hidden');
-                btnContinuer.className = "w-full bg-[#eb5545] text-white font-extrabold py-4 rounded-2xl text-[15px] shadow-md hover:bg-red-600 transition cursor-pointer";
-                btnContinuer.disabled = false;
+                soldeText.className = "text-sm font-extrabold text-gray-900 mt-1";
+                dgiBanner.classList.add('hidden');
             }
 
+            document.getElementById('conf-rib-emetteur').innerText = rib;
             toggleCompteModal();
+            verifierBoutonContinuer();
         }
 
-        function selectBeneficiaire(nom, rib, initiales, bgColor) {
+        function selectBeneficiaire(nom, rib, initials, bgColor) {
             selectedBeneficiaryName = nom;
             const container = document.getElementById('virement-beneficiaire-container');
             container.innerHTML = `
                 <div onclick="switchAppViewWithLoading('beneficiaires')" class="bg-white border border-gray-100 shadow-[0_2px_12px_rgba(0,0,0,0.06)] rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5">
                         <div class="relative shrink-0">
-                            <div class="w-11 h-11 rounded-full ${bgColor} text-white flex items-center justify-center font-bold text-base shadow-sm">
-                                ${initiales}
-                            </div>
+                            <div class="w-11 h-11 rounded-full ${bgColor} text-white flex items-center justify-center font-bold text-sm">${initials}</div>
+                            <div class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-amber-500 text-white flex items-center justify-center text-[8px] font-bold shadow">🪶</div>
                         </div>
                         <div>
                             <h4 class="font-bold text-gray-900 text-sm">${nom}</h4>
                             <p class="text-xs text-gray-400 font-mono mt-0.5">${rib}</p>
                         </div>
                     </div>
-                    <div class="text-appRed font-bold text-xl px-1">
+                    <div class="text-appRed">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
                     </div>
                 </div>
             `;
-
-            if (selectedCompteType === 'compte-cheque') {
-                const btnContinuer = document.getElementById('btn-continuer');
-                btnContinuer.className = "w-full bg-[#eb5545] text-white font-extrabold py-4 rounded-2xl text-[15px] shadow-md hover:bg-red-600 transition cursor-pointer";
-                btnContinuer.disabled = false;
-            }
-
+            document.getElementById('conf-beneficiaire').innerText = nom;
+            verifierBoutonContinuer();
             switchAppViewWithLoading('etape1-virement');
         }
 
-        function verifierEtContinuer() {
-            if (selectedCompteType === 'compte-cheque') {
-                switchAppViewWithLoading('etape2-virement');
+        function verifierBoutonContinuer() {
+            const hasBeneficiary = !document.getElementById('virement-beneficiaire-container').innerText.includes("Choisissez ou ajoutez");
+            const btn = document.getElementById('btn-continuer');
+            if (hasBeneficiary && selectedCompteType === 'compte-cheque') {
+                btn.className = "w-full bg-[#eb5545] text-white font-extrabold py-4 rounded-2xl text-[15px] shadow-md hover:bg-red-600 transition cursor-pointer";
+                btn.disabled = false;
+            } else {
+                btn.className = "w-full bg-gray-200 text-gray-400 font-extrabold py-4 rounded-2xl text-[15px] cursor-not-allowed transition";
+                btn.disabled = true;
             }
         }
 
-        function enregistrerNouveauBeneficiaire() {
-            const nom = document.getElementById('input-nom').value.trim();
-            const prenom = document.getElementById('input-prenom').value.trim();
-            const rib = document.getElementById('input-rib').value.trim();
-
-            if (!nom || !prenom || !rib) {
-                alert("Veuillez remplir tous les champs (Nom, Prénom, RIB).");
-                return;
+        function verifierEtContinuer() {
+            const btn = document.getElementById('btn-continuer');
+            if (!btn.disabled) {
+                switchAppViewWithLoading('etape2-virement');
             }
-
-            const fullName = `${prenom.toUpperCase()} ${nom.toUpperCase()}`;
-            const initiales = (prenom[0] + nom[0]).toUpperCase();
-
-            showLoading(() => {
-                selectBeneficiaire(fullName, rib, initiales, 'bg-purple-600');
-                document.getElementById('input-nom').value = "";
-                document.getElementById('input-prenom').value = "";
-                document.getElementById('input-rib').value = "";
-            });
         }
 
         function preparerEtape4() {
             const montantVal = document.getElementById('input-montant').value || "1,00";
             const dateExecVal = document.getElementById('input-date-execution').value || "14/10/2026";
-            const ribEm = document.getElementById('emetteur-rib').innerText;
-
-            document.getElementById('conf-montant').innerText = `${montantVal} DH`;
-            document.getElementById('conf-rib-emetteur').innerText = ribEm;
-            document.getElementById('conf-beneficiaire').innerText = selectedBeneficiaryName;
+            
+            document.getElementById('conf-montant').innerText = montantVal + " DH";
             document.getElementById('conf-date-execution').innerText = dateExecVal;
         }
 
         function validerVirementFinal() {
-            currentPin = "";
-            updatePinDisplay();
             switchAppViewWithLoading('attijari-secure');
         }
 
-        function appendPin(digit) {
-            if (currentPin.length < 6) {
-                currentPin += digit;
+        function resetPin() {
+            currentPin = "";
+            for(let i=0; i<6; i++) {
+                document.getElementById('pin-' + i).innerText = "";
+                document.getElementById('pin-' + i).className = "w-11 h-12 rounded-xl border-2 border-gray-200 flex items-center justify-center font-bold text-2xl text-gray-800 bg-white shadow-sm";
+            }
+        }
+
+        function appendPin(num) {
+            if(currentPin.length < 6) {
+                currentPin += num;
                 updatePinDisplay();
             }
         }
 
         function deletePin() {
-            if (currentPin.length > 0) {
+            if(currentPin.length > 0) {
                 currentPin = currentPin.slice(0, -1);
                 updatePinDisplay();
             }
         }
 
         function updatePinDisplay() {
-            for (let i = 0; i < 6; i++) {
-                const el = document.getElementById('pin-' + i);
-                if (i < currentPin.length) {
-                    el.innerText = "•";
-                    el.classList.add('border-appRed', 'bg-red-50/30');
+            for(let i=0; i<6; i++) {
+                const box = document.getElementById('pin-' + i);
+                if(i < currentPin.length) {
+                    box.innerText = "•";
+                    box.className = "w-11 h-12 rounded-xl border-2 border-appRed flex items-center justify-center font-bold text-3xl text-appRed bg-white shadow-sm";
                 } else {
-                    el.innerText = "";
-                    el.classList.remove('border-appRed', 'bg-red-50/30');
+                    box.innerText = "";
+                    box.className = "w-11 h-12 rounded-xl border-2 border-gray-200 flex items-center justify-center font-bold text-2xl text-gray-800 bg-white shadow-sm";
                 }
             }
         }
 
         function confirmerCodePin() {
-            if (currentPin.length < 6) {
-                alert("Veuillez saisir les 6 chiffres de votre code PIN.");
+            if(currentPin.length === 6) {
+                const montantVal = document.getElementById('input-montant').value || "1,00";
+                const dateExecVal = document.getElementById('input-date-execution').value || "14/10/2026";
+                
+                document.getElementById('recu-montant').innerText = montantVal + " DH";
+                document.getElementById('recu-message').innerText = `Votre virement à ${selectedBeneficiaryName} a été pris en charge.`;
+
+                ajouterTransactionHistorique(selectedBeneficiaryName, montantVal + " DH", dateExecVal);
+
+                switchAppViewWithLoading('recu-succes');
+            } else {
+                alert("Veuillez saisir votre code PIN à 6 chiffres.");
+            }
+        }
+
+        function ajouterTransactionHistorique(beneficiaire, montant, date) {
+            const listPlanif = document.getElementById('content-virements-planif');
+            const newItemHtml = `
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-[#84c5d6] text-white flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 text-sm">${beneficiaire}</h4>
+                            <p class="text-xs text-gray-400 font-mono mt-0.5">${date}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="text-right">
+                            <span class="font-black text-gray-900 text-sm block">${montant}</span>
+                            <span class="text-[11px] font-medium text-amber-600">En cours de traitement</span>
+                        </div>
+                        <button class="text-appRed font-bold text-xl px-1">⋮</button>
+                    </div>
+                </div>
+            `;
+            if(listPlanif) {
+                listPlanif.insertAdjacentHTML('afterbegin', newItemHtml);
+            }
+        }
+
+        function enregistrerNouveauBeneficiaire() {
+            const nom = document.getElementById('input-nom').value;
+            const prenom = document.getElementById('input-prenom').value;
+            const rib = document.getElementById('input-rib').value;
+
+            if (!nom || !prenom || !rib) {
+                alert("Veuillez remplir tous les champs obligatoires.");
                 return;
             }
 
-            const montantVal = document.getElementById('input-montant').value || "1,00";
-            document.getElementById('recu-montant').innerText = `${montantVal} DH`;
-            document.getElementById('recu-message').innerText = `Votre virement à ${selectedBeneficiaryName} a été pris en charge.`;
+            const fullName = `${nom} ${prenom}`.toUpperCase();
+            const initials = `${nom.charAt(0)}${prenom.charAt(0)}`.toUpperCase();
 
-            switchAppViewWithLoading('recu-succes');
+            document.getElementById('input-nom').value = "";
+            document.getElementById('input-prenom').value = "";
+            document.getElementById('input-rib').value = "";
+
+            selectBeneficiaire(fullName, rib, initials, 'bg-[#0096e6]');
         }
     </script>
 
-    <!-- Service Worker pour PWA -->
-    <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js')
-                    .then(reg => console.log('Service Worker enregistré avec succès :', reg.scope))
-                    .catch(err => console.log('Échec de l\'enregistrement du Service Worker :', err));
-            });
-        }
-    </script>
 </body>
 </html>
