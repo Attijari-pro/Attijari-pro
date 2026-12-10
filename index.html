@@ -62,11 +62,57 @@
     <!-- POP-UP DE CHARGEMENT GLOBAL (Design mis à jour) -->
     <div id="global-loading-popup" class="fixed inset-0 z-[60] bg-black/40 hidden items-center justify-center transition-opacity">
         <div class="bg-white rounded-3xl py-8 px-10 shadow-2xl flex flex-col items-center justify-center min-w-[220px] mx-4 animate-fadeIn">
-            <!-- Icône de chargement personnalisée type Arc -->
             <svg class="w-10 h-10 text-appRed mb-5 animate-spin-custom" fill="none" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 3a9 9 0 0 1 9 9"></path>
             </svg>
             <span class="text-base font-extrabold text-gray-900 tracking-tight">Chargement ...</span>
+        </div>
+    </div>
+
+    <!-- MODAL PROMO POST-CONNEXION : ATTIJARI TRAVEL -->
+    <div id="modal-promo-travel" class="fixed inset-0 z-[55] bg-black/55 hidden items-end justify-center transition-opacity">
+        <div class="bg-white w-full max-w-[440px] rounded-t-[28px] px-6 pt-5 pb-7 shadow-2xl relative animate-fadeIn flex flex-col items-center">
+            <!-- Bouton fermer (X) en haut à droite -->
+            <button type="button" onclick="fermerPromoTravel()" aria-label="Fermer" class="self-end w-8 h-8 rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200 hover:text-gray-700 flex items-center justify-center transition mb-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <!-- Visuel promotionnel -->
+            <div class="w-full h-52 rounded-2xl overflow-hidden relative shadow-sm mb-6 bg-gray-200">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80" alt="Vos vacances de fin d'année à l'étranger" class="w-full h-full object-cover object-top">
+                <!-- Bandeau diagonal / bloc orange en haut à gauche -->
+                <div class="absolute top-0 left-0 w-[64%] h-[68%] bg-[#f56b16] p-4 flex flex-col justify-center text-white shadow-md" style="clip-path: polygon(0 0, 100% 0, 82% 100%, 0% 100%);">
+                    <p class="text-[11px] font-black uppercase tracking-wide leading-tight pr-3">
+                        VIVEZ LA FIN<br>D'ANNÉE AILLEURS
+                    </p>
+                    <div class="mt-2 bg-[#c94506] inline-block px-2 py-1 rounded text-[10px] font-extrabold uppercase tracking-tight w-fit pr-3">
+                        JUSQU'À -30 % SUR LES HÔTELS
+                    </div>
+                </div>
+            </div>
+
+            <!-- Titre -->
+            <h3 class="text-[19px] font-extrabold text-[#1f1d36] text-center leading-snug mb-3">
+                Vos vacances de fin d'année<br>à l'étranger
+            </h3>
+
+            <!-- Description -->
+            <p class="text-[13.5px] text-gray-500 font-medium text-center leading-relaxed max-w-[330px] mb-7">
+                Réservez votre hôtel sur Attijari Travel et recevez 10 % de cashback.<br>
+                (*) Cashback jusqu'à 400 DH sur la première réservation, dans la limite du budget disponible.
+            </p>
+
+            <!-- Lien "Ça ne m'intéresse pas" -->
+            <button type="button" onclick="fermerPromoTravel()" class="text-[13.5px] font-extrabold text-[#eb5545] hover:underline mb-5 transition">
+                Ça ne m'intéresse pas
+            </button>
+
+            <!-- Bouton principal "Je réserve mon hôtel" -->
+            <button type="button" onclick="ouvrirOffreHotel()" class="w-full bg-[#eb5545] hover:bg-[#d94637] text-white font-extrabold py-4 rounded-2xl text-[15px] shadow-md transition cursor-pointer">
+                Je réserve mon hôtel
+            </button>
         </div>
     </div>
 
@@ -92,7 +138,6 @@
 
             <!-- Champ Mot de passe MODIFIÉ -->
             <div class="w-full relative mb-4" id="password-container">
-                <!-- Label flottant caché par défaut -->
                 <label id="password-label" class="absolute left-4 top-2 text-[11px] font-medium text-appRed hidden transition-all z-10">Mot de passe</label>
                 
                 <input type="password" id="login-password" placeholder="Mot de passe" class="w-full bg-white border border-gray-200 rounded-2xl px-4 py-3.5 text-[15px] text-gray-800 outline-none transition shadow-sm pr-12 relative z-0">
@@ -348,7 +393,7 @@
                     </div>
                     <div class="p-5 bg-white flex justify-end items-center">
                         <span class="solde-val text-2xl font-black text-gray-900 tracking-tight flex items-baseline">
-                            5,<span class="text-xs text-gray-600 font-bold ml-0.5 -translate-y-2 inline-block">71 dh</span>
+                            12,<span class="text-xs text-gray-600 font-bold ml-0.5 -translate-y-2 inline-block">55 dh</span>
                         </span>
                     </div>
                 </div>
@@ -365,7 +410,7 @@
                     </div>
                     <div class="p-5 bg-white flex justify-end items-center">
                         <span class="solde-val text-2xl font-black text-gray-900 tracking-tight flex items-baseline">
-                            158 747,<span class="text-xs text-gray-600 font-bold ml-0.5 -translate-y-2 inline-block">57 MAD</span>
+                            211 133,<span class="text-xs text-gray-600 font-bold ml-0.5 -translate-y-2 inline-block">93 MAD</span>
                         </span>
                     </div>
                 </div>
@@ -400,7 +445,6 @@
                 </div>
                 <div class="space-y-4">
                     
-                    <!-- Opération 1 (Cliquable) -->
                     <div onclick="ouvrirDetailOperation('Virement effectué par M. Memphis Doku', '+ 3 833,62 MAD', '17 oct. 2026', 'positive')" class="flex items-center justify-between pb-3 border-b border-gray-50 gap-2 cursor-pointer hover:bg-gray-50 p-2 rounded-xl transition">
                         <div class="flex items-center space-x-3 min-w-0 flex-1">
                             <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
@@ -414,7 +458,6 @@
                         <span class="font-black text-[#2e7d32] text-xs sm:text-sm whitespace-nowrap shrink-0 pl-1">+ 3 833,62 MAD</span>
                     </div>
 
-                    <!-- Opération SMMCPAN -->
                     <div onclick="ouvrirDetailOperation('SMMCPAN', '+ 3 888,29 MAD', '14 oct. 2026', 'positive')" class="flex items-center justify-between pb-3 border-b border-gray-50 gap-2 cursor-pointer hover:bg-gray-50 p-2 rounded-xl transition">
                         <div class="flex items-center space-x-3 min-w-0 flex-1">
                             <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
@@ -428,7 +471,6 @@
                         <span class="font-black text-[#2e7d32] text-xs sm:text-sm whitespace-nowrap shrink-0 pl-1">+ 3 888,29 MAD</span>
                     </div>
 
-                    <!-- Opération 2 (Cliquable) -->
                     <div onclick="ouvrirDetailOperation('Virement mensuel #3 reçu de DEVMEM S.A', '+ 16 484,10 MAD', '13 oct. 2026', 'positive')" class="flex items-center justify-between pb-3 border-b border-gray-50 gap-2 cursor-pointer hover:bg-gray-50 p-2 rounded-xl transition">
                         <div class="flex items-center space-x-3 min-w-0 flex-1">
                             <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
@@ -442,7 +484,6 @@
                         <span class="font-black text-[#2e7d32] text-xs sm:text-sm whitespace-nowrap shrink-0 pl-1">+ 16 484,10 MAD</span>
                     </div>
 
-                    <!-- Opération 3 (Cliquable) -->
                     <div onclick="ouvrirDetailOperation('Fiverr commission', '+ 13 206,80 MAD', '01 oct. 2026', 'positive')" class="flex items-center justify-between pb-3 border-b border-gray-50 gap-2 cursor-pointer hover:bg-gray-50 p-2 rounded-xl transition">
                         <div class="flex items-center space-x-3 min-w-0 flex-1">
                             <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
@@ -456,7 +497,6 @@
                         <span class="font-black text-[#2e7d32] text-xs sm:text-sm whitespace-nowrap shrink-0 pl-1">+ 13 206,80 MAD</span>
                     </div>
 
-                    <!-- Opération 4 (Cliquable) -->
                     <div onclick="ouvrirDetailOperation('Virement mensuel #3 reçu de DEVMEM S.A', '+ 16 071,45 MAD', '13 sep. 2026', 'positive')" class="flex items-center justify-between gap-2 cursor-pointer hover:bg-gray-50 p-2 rounded-xl transition">
                         <div class="flex items-center space-x-3 min-w-0 flex-1">
                             <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
@@ -527,7 +567,6 @@
                 <h3 class="text-lg font-extrabold text-gray-900 mb-3">Nouveautés</h3>
                 <div class="flex overflow-x-auto space-x-4 pb-2 no-scrollbar">
                     
-                    <!-- Carte Nouveauté 1 : Cash Express -->
                     <div class="min-w-[200px] sm:min-w-[220px] h-[300px] rounded-3xl overflow-hidden shadow-md relative flex-shrink-0">
                         <div class="absolute inset-0 bg-cover bg-center filter brightness-[0.85]" style="background-image: url('https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=600&q=80')"></div>
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
@@ -537,7 +576,6 @@
                         </div>
                     </div>
 
-                    <!-- Carte Nouveauté 2 : Wafacash -->
                     <div class="min-w-[200px] sm:min-w-[220px] h-[300px] rounded-3xl overflow-hidden shadow-md relative flex-shrink-0">
                         <div class="absolute inset-0 bg-cover bg-center filter brightness-[0.85]" style="background-image: url('https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?auto=format&fit=crop&w=600&q=80')"></div>
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
@@ -591,20 +629,17 @@
         <!-- ONGLET 2: Mes Comptes (Compte Chèque) -->
         <div id="tab-comptes" class="tab-content p-4 md:p-8 space-y-6 max-w-xl mx-auto w-full">
             
-            <!-- En-tête -->
             <div class="flex justify-between items-center mb-2">
                 <button onclick="switchTab('dashboard')" class="text-appRed"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg></button>
                 <h2 class="text-xl font-bold text-gray-900 tracking-tight">Compte chèque</h2>
                 <div class="w-6"></div>
             </div>
 
-            <!-- Bouton Cacher solde -->
             <div class="flex items-center justify-center space-x-1.5 text-xs text-gray-600 font-medium mb-4">
                 <span>Cacher solde</span>
                 <svg id="toggle-eye-icon-cheque" onclick="toggleMaskSoldes()" class="w-4 h-4 text-appRed cursor-pointer" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
             </div>
 
-            <!-- Carte Compte Chèque -->
             <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-5 mb-6 relative">
                 <div class="flex justify-between items-start">
                     <div>
@@ -615,18 +650,94 @@
                 </div>
                 <div class="mt-4 text-left">
                     <span class="solde-val text-3xl font-black text-gray-900 tracking-tight flex items-baseline">
-                        5,<span class="text-sm text-gray-600 font-bold ml-0.5 -translate-y-2 inline-block">71 dh</span>
+                        12,<span class="text-sm text-gray-600 font-bold ml-0.5 -translate-y-2 inline-block">55 dh</span>
                     </span>
                 </div>
             </div>
 
-            <!-- Historique des opérations du Compte Chèque -->
             <div class="space-y-4">
-                
-                <!-- Section Novembre 2026 -->
-                <h3 class="text-base font-extrabold text-gray-800 px-1">Novembre 2026</h3>
+                <h3 class="text-base font-extrabold text-gray-800 px-1">Décembre 2026</h3>
 
-                <!-- VIR. WEB RECU DE ABALLAGH le 02 novembre + 105,00 MAD -->
+                <div onclick="ouvrirDetailOperation('Paiements effectué chez boostnow', '- 48,36 DH', '09 déc. 2026', 'negative')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
+                    <div class="flex items-center space-x-3.5 min-w-0 flex-1">
+                        <div class="w-10 h-10 rounded-full bg-[#eb5545] flex items-center justify-center text-white shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 19L19 5M19 5v10M19 5H9"/></svg>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h4 class="font-bold text-gray-900 text-sm truncate">Paiements effectué chez boostnow</h4>
+                            <p class="text-xs text-gray-400 mt-0.5">09 déc. 2026</p>
+                        </div>
+                    </div>
+                    <span class="font-black text-red-600 text-sm whitespace-nowrap shrink-0 pl-2">- 48,36 DH</span>
+                </div>
+
+                <div onclick="ouvrirDetailOperation('VIR.WEB RECU DE ABALLAGH', '+300,00 DH', '09 déc. 2026', 'positive')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
+                    <div class="flex items-center space-x-3.5 min-w-0 flex-1">
+                        <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 5L5 19M5 19h10M5 19V9"/></svg>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h4 class="font-bold text-gray-900 text-sm truncate">VIR.WEB RECU DE ABALLAGH</h4>
+                            <p class="text-xs text-gray-400 mt-0.5">09 déc. 2026</p>
+                        </div>
+                    </div>
+                    <span class="font-black text-green-600 text-sm whitespace-nowrap shrink-0 pl-2">+300,00 DH</span>
+                </div>
+
+                <div onclick="ouvrirDetailOperation('Paiements effectué chez boostnow', '- 196,12 DH', '07 déc. 2026', 'negative')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
+                    <div class="flex items-center space-x-3.5 min-w-0 flex-1">
+                        <div class="w-10 h-10 rounded-full bg-[#eb5545] flex items-center justify-center text-white shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 19L19 5M19 5v10M19 5H9"/></svg>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h4 class="font-bold text-gray-900 text-sm truncate">Paiements effectué chez boostnow</h4>
+                            <p class="text-xs text-gray-400 mt-0.5">07 déc. 2026</p>
+                        </div>
+                    </div>
+                    <span class="font-black text-red-600 text-sm whitespace-nowrap shrink-0 pl-2">- 196,12 DH</span>
+                </div>
+
+                <div onclick="ouvrirDetailOperation('VIR.WEB RECU DE ABALLAGH', '+200,00 DH', '07 déc. 2026', 'positive')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
+                    <div class="flex items-center space-x-3.5 min-w-0 flex-1">
+                        <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 5L5 19M5 19h10M5 19V9"/></svg>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h4 class="font-bold text-gray-900 text-sm truncate">VIR.WEB RECU DE ABALLAGH</h4>
+                            <p class="text-xs text-gray-400 mt-0.5">07 déc. 2026</p>
+                        </div>
+                    </div>
+                    <span class="font-black text-green-600 text-sm whitespace-nowrap shrink-0 pl-2">+200,00 DH</span>
+                </div>
+
+                <div onclick="ouvrirDetailOperation('Paiements effectué chez boostnow', '- 293,22 DH', '07 déc. 2026', 'negative')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
+                    <div class="flex items-center space-x-3.5 min-w-0 flex-1">
+                        <div class="w-10 h-10 rounded-full bg-[#eb5545] flex items-center justify-center text-white shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 19L19 5M19 5v10M19 5H9"/></svg>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h4 class="font-bold text-gray-900 text-sm truncate">Paiements effectué chez boostnow</h4>
+                            <p class="text-xs text-gray-400 mt-0.5">07 déc. 2026</p>
+                        </div>
+                    </div>
+                    <span class="font-black text-red-600 text-sm whitespace-nowrap shrink-0 pl-2">- 293,22 DH</span>
+                </div>
+
+                <div onclick="ouvrirDetailOperation('VIR.WEB RECU DE ABALLAGH', '+300,00 DH', '07 déc. 2026', 'positive')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
+                    <div class="flex items-center space-x-3.5 min-w-0 flex-1">
+                        <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 5L5 19M5 19h10M5 19V9"/></svg>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h4 class="font-bold text-gray-900 text-sm truncate">VIR.WEB RECU DE ABALLAGH</h4>
+                            <p class="text-xs text-gray-400 mt-0.5">07 déc. 2026</p>
+                        </div>
+                    </div>
+                    <span class="font-black text-green-600 text-sm whitespace-nowrap shrink-0 pl-2">+300,00 DH</span>
+                </div>
+
+                <h3 class="text-base font-extrabold text-gray-800 px-1 pt-2">Novembre 2026</h3>
+
                 <div onclick="ouvrirDetailOperation('VIR. WEB RECU DE ABALLAGH', '+ 105,00 MAD', '02 nov. 2026', 'positive')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
@@ -640,10 +751,8 @@
                     <span class="font-black text-green-600 text-sm whitespace-nowrap shrink-0 pl-2">+ 105,00 MAD</span>
                 </div>
 
-                <!-- Section Octobre 2026 -->
                 <h3 class="text-base font-extrabold text-gray-800 px-1 pt-2">Octobre 2026</h3>
 
-                <!-- GAB C.N.C.A 28/10/26 le 30 oct. 2026 (-100,00 DH) -->
                 <div onclick="ouvrirDetailOperation('GAB C.N.C.A 28/10/26', '- 100,00 DH', '30 oct. 2026', 'negative')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-full bg-[#eb5545] flex items-center justify-center text-white shrink-0">
@@ -657,7 +766,6 @@
                     <span class="font-black text-red-600 text-sm whitespace-nowrap shrink-0 pl-2">- 100,00 DH</span>
                 </div>
 
-                <!-- 2 FRAIS/RETRAIT ESP GAB... le 30 oct. 2026 (-12,00 DH) -->
                 <div onclick="ouvrirDetailOperation('2 FRAIS/RETRAIT ESP GAB...', '- 12,00 DH', '30 oct. 2026', 'negative')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-full bg-[#eb5545] flex items-center justify-center text-white shrink-0">
@@ -671,7 +779,6 @@
                     <span class="font-black text-red-600 text-sm whitespace-nowrap shrink-0 pl-2">- 12,00 DH</span>
                 </div>
 
-                <!-- VIR. WEB RECU DE ABALLAGH le 28 octobre + 15,00 MAD -->
                 <div onclick="ouvrirDetailOperation('VIR. WEB RECU DE ABALLAGH', '+ 15,00 MAD', '28 oct. 2026', 'positive')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
@@ -685,7 +792,6 @@
                     <span class="font-black text-green-600 text-sm whitespace-nowrap shrink-0 pl-2">+ 15,00 MAD</span>
                 </div>
 
-                <!-- GOOGLE*TIKTOK VIDEOS le 28 oct. 2026 (-12,42 DH) -->
                 <div onclick="ouvrirDetailOperation('GOOGLE*TIKTOK VIDEOS', '- 12,42 DH', '28 oct. 2026', 'negative')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-full bg-[#eb5545] flex items-center justify-center text-white shrink-0">
@@ -699,7 +805,6 @@
                     <span class="font-black text-red-600 text-sm whitespace-nowrap shrink-0 pl-2">- 12,42 DH</span>
                 </div>
 
-                <!-- GOOGLE*TIKTOK VIDEOS le 28 oct. 2026 (-62,14 DH) -->
                 <div onclick="ouvrirDetailOperation('GOOGLE*TIKTOK VIDEOS', '- 62,14 DH', '28 oct. 2026', 'negative')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-full bg-[#eb5545] flex items-center justify-center text-white shrink-0">
@@ -713,7 +818,6 @@
                     <span class="font-black text-red-600 text-sm whitespace-nowrap shrink-0 pl-2">- 62,14 DH</span>
                 </div>
 
-                <!-- GOOGLE*TIKTOK VIDEOS le 28 oct. 2026 (-24,65 DH) -->
                 <div onclick="ouvrirDetailOperation('GOOGLE*TIKTOK VIDEOS', '- 24,65 DH', '28 oct. 2026', 'negative')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-full bg-[#eb5545] flex items-center justify-center text-white shrink-0">
@@ -727,7 +831,6 @@
                     <span class="font-black text-red-600 text-sm whitespace-nowrap shrink-0 pl-2">- 24,65 DH</span>
                 </div>
 
-                <!-- GOOGLE*DRAMAWAVE D... le 28 oct. 2026 (-58,07 DH) -->
                 <div onclick="ouvrirDetailOperation('GOOGLE*DRAMAWAVE D...', '- 58,07 DH', '28 oct. 2026', 'negative')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-full bg-[#eb5545] flex items-center justify-center text-white shrink-0">
@@ -741,7 +844,6 @@
                     <span class="font-black text-red-600 text-sm whitespace-nowrap shrink-0 pl-2">- 58,07 DH</span>
                 </div>
 
-                <!-- VIR. WEB RECU DE ABALLAGH le 27 octobre + 300,00 MAD -->
                 <div onclick="ouvrirDetailOperation('VIR. WEB RECU DE ABALLAGH', '+ 300,00 MAD', '27 oct. 2026', 'positive')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
@@ -755,7 +857,6 @@
                     <span class="font-black text-green-600 text-sm whitespace-nowrap shrink-0 pl-2">+ 300,00 MAD</span>
                 </div>
 
-                <!-- GOOGLE*X le 22 oct. 2026 (-58,05 DH) -->
                 <div onclick="ouvrirDetailOperation('GOOGLE*X', '- 58,05 DH', '22 oct. 2026', 'negative')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-full bg-[#eb5545] flex items-center justify-center text-white shrink-0">
@@ -769,7 +870,6 @@
                     <span class="font-black text-red-600 text-sm whitespace-nowrap shrink-0 pl-2">- 58,05 DH</span>
                 </div>
 
-                <!-- Paiement hostinger le 23 octobre - 3 844,27 MAD -->
                 <div onclick="ouvrirDetailOperation('HOSTINGER', '- 3 844,27 MAD', '23 oct. 2026', 'negative')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-full bg-[#eb5545] flex items-center justify-center text-white shrink-0">
@@ -783,7 +883,6 @@
                     <span class="font-black text-red-600 text-sm whitespace-nowrap shrink-0 pl-2">- 3 844,27 MAD</span>
                 </div>
 
-                <!-- VIR. WEB RECU DE ABALLAGH le 23 octobre + 3 850,00 MAD -->
                 <div onclick="ouvrirDetailOperation('VIR. WEB RECU DE ABALLAGH', '+ 3 850,00 MAD', '23 oct. 2026', 'positive')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
@@ -797,7 +896,6 @@
                     <span class="font-black text-green-600 text-sm whitespace-nowrap shrink-0 pl-2">+ 3 850,00 MAD</span>
                 </div>
 
-                <!-- OPER. DEBIT REF :EER PP le 15 oct. 2026 (-29,00 DH) -->
                 <div onclick="ouvrirDetailOperation('OPER. DEBIT REF :EER PP', '- 29,00 DH', '15 oct. 2026', 'negative')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-full bg-[#eb5545] flex items-center justify-center text-white shrink-0">
@@ -816,12 +914,11 @@
 
         <!-- ONGLET DÉDIÉ AUX TRANSACTIONS DU COMPTE PROFESSIONNEL -->
         <div id="tab-transactions-pro" class="tab-content p-4 md:p-8 max-w-xl mx-auto w-full">
-            <!-- En-tête type "Mon compte" -->
             <div class="flex justify-between items-center mb-6">
                 <button onclick="switchTab('dashboard')" class="text-appRed"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg></button>
                 <div class="flex items-center space-x-1.5">
                     <h2 class="text-xl font-bold text-gray-900 tracking-tight">Mon compte</h2>
-                    <svg class="w-5 h-5 text-gray-700 cursor-pointer" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    <svg class="w-5 h-5 text-gray-700 cursor-pointer" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
                 </div>
                 <div class="flex items-center space-x-3 text-appRed">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"/></svg>
@@ -829,13 +926,11 @@
                 </div>
             </div>
 
-            <!-- Bouton Cacher solde -->
             <div class="flex items-center justify-center space-x-1.5 text-xs text-gray-600 font-medium mb-4">
                 <span>Cacher solde</span>
                 <svg id="toggle-eye-icon-pro" onclick="toggleMaskSoldes()" class="w-4 h-4 text-appRed cursor-pointer" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
             </div>
 
-            <!-- Carte du compte pro -->
             <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-5 mb-6 relative">
                 <div class="flex justify-between items-start">
                     <div>
@@ -846,16 +941,83 @@
                 </div>
                 <div class="mt-4 text-left">
                     <span class="solde-val text-3xl font-black text-gray-900 tracking-tight flex items-baseline">
-                        158 747,<span class="text-sm text-gray-600 font-bold ml-0.5 -translate-y-2 inline-block">57 MAD</span>
+                        211 133,<span class="text-sm text-gray-600 font-bold ml-0.5 -translate-y-2 inline-block">93 MAD</span>
                     </span>
                 </div>
             </div>
 
-            <!-- Section Historique des opérations -->
             <div class="space-y-4">
-                <h3 class="text-base font-extrabold text-gray-800 px-1">Octobre 2026</h3>
+                <h3 class="text-base font-extrabold text-gray-800 px-1">Décembre 2026</h3>
 
-                <!-- SMMCPAN -->
+                <div onclick="ouvrirDetailOperation('Virement reçu - Virement effectué par M. Memphis Doku', '+ 3 848,63 MAD', '09 déc. 2026', 'positive')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
+                    <div class="flex items-center space-x-3.5 min-w-0 flex-1">
+                        <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 5L5 19M5 19h10M5 19V9"/></svg>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h4 class="font-bold text-gray-900 text-sm truncate">Virement reçu - Virement effectué par M. Memphis Doku</h4>
+                            <p class="text-xs text-gray-400 mt-0.5">09 déc. 2026</p>
+                        </div>
+                    </div>
+                    <span class="font-black text-green-600 text-sm whitespace-nowrap shrink-0 pl-2">+ 3 848,63 MAD</span>
+                </div>
+
+                <div onclick="ouvrirDetailOperation('Fiverr commission', '+ 12 421,53 MAD', '01 déc. 2026', 'positive')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
+                    <div class="flex items-center space-x-3.5 min-w-0 flex-1">
+                        <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 5L5 19M5 19h10M5 19V9"/></svg>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h4 class="font-bold text-gray-900 text-sm truncate">Fiverr commission</h4>
+                            <p class="text-xs text-gray-400 mt-0.5">01 déc. 2026</p>
+                        </div>
+                    </div>
+                    <span class="font-black text-green-600 text-sm whitespace-nowrap shrink-0 pl-2">+ 12 421,53 MAD</span>
+                </div>
+
+                <h3 class="text-base font-extrabold text-gray-800 px-1 pt-2">Novembre 2026</h3>
+
+                <div onclick="ouvrirDetailOperation('Virement mensuel #4 reçu de la part de DEVMEM S.A', '+ 16 944,21 MAD', '13 nov. 2026', 'positive')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
+                    <div class="flex items-center space-x-3.5 min-w-0 flex-1">
+                        <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 5L5 19M5 19h10M5 19V9"/></svg>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h4 class="font-bold text-gray-900 text-sm truncate">Virement mensuel #4 reçu de la part de DEVMEM S.A</h4>
+                            <p class="text-xs text-gray-400 mt-0.5">13 nov. 2026</p>
+                        </div>
+                    </div>
+                    <span class="font-black text-green-600 text-sm whitespace-nowrap shrink-0 pl-2">+ 16 944,21 MAD</span>
+                </div>
+
+                <div onclick="ouvrirDetailOperation('Virement reçu de la part de ECOLE LES CHAMPS ELYSEES', '+ 9 800,00 MAD', '08 nov. 2026', 'positive')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
+                    <div class="flex items-center space-x-3.5 min-w-0 flex-1">
+                        <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 5L5 19M5 19h10M5 19V9"/></svg>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h4 class="font-bold text-gray-900 text-sm truncate">Virement reçu de la part de ECOLE LES CHAMPS ELYSEES</h4>
+                            <p class="text-xs text-gray-400 mt-0.5">08 nov. 2026</p>
+                        </div>
+                    </div>
+                    <span class="font-black text-green-600 text-sm whitespace-nowrap shrink-0 pl-2">+ 9 800,00 MAD</span>
+                </div>
+
+                <div onclick="ouvrirDetailOperation('Fiverr commission', '+ 9 371,99 MAD', '01 nov. 2026', 'positive')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
+                    <div class="flex items-center space-x-3.5 min-w-0 flex-1">
+                        <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 5L5 19M5 19h10M5 19V9"/></svg>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h4 class="font-bold text-gray-900 text-sm truncate">Fiverr commission</h4>
+                            <p class="text-xs text-gray-400 mt-0.5">01 nov. 2026</p>
+                        </div>
+                    </div>
+                    <span class="font-black text-green-600 text-sm whitespace-nowrap shrink-0 pl-2">+ 9 371,99 MAD</span>
+                </div>
+
+                <h3 class="text-base font-extrabold text-gray-800 px-1 pt-2">Octobre 2026</h3>
+
                 <div onclick="ouvrirDetailOperation('SMMCPAN', '+ 4 322,34 MAD', '31 oct. 2026', 'positive')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
@@ -869,7 +1031,6 @@
                     <span class="font-black text-green-600 text-sm whitespace-nowrap shrink-0 pl-2">+ 4 322,34 MAD</span>
                 </div>
 
-                <!-- Virement effectué par M. Memphis Doku -->
                 <div onclick="ouvrirDetailOperation('Virement effectué par M. Memphis Doku', '+ 3 833,62 MAD', '17 oct. 2026', 'positive')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
@@ -883,7 +1044,6 @@
                     <span class="font-black text-green-600 text-sm whitespace-nowrap shrink-0 pl-2">+ 3 833,62 MAD</span>
                 </div>
 
-                <!-- ASSURANCE ATTIJARIWAFA BANK -->
                 <div onclick="ouvrirDetailOperation('ASSURANCE ATTIJARIWAFA BANK', '- 233,50 MAD', '16 oct. 2026', 'negative')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-full bg-[#eb5545] flex items-center justify-center text-white shrink-0">
@@ -897,7 +1057,6 @@
                     <span class="font-black text-red-600 text-sm whitespace-nowrap shrink-0 pl-2">- 233,50 MAD</span>
                 </div>
 
-                <!-- SMMCPAN -->
                 <div onclick="ouvrirDetailOperation('SMMCPAN', '+ 3 888,29 MAD', '14 oct. 2026', 'positive')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
@@ -911,7 +1070,6 @@
                     <span class="font-black text-green-600 text-sm whitespace-nowrap shrink-0 pl-2">+ 3 888,29 MAD</span>
                 </div>
 
-                <!-- Virement mensuel #4 -->
                 <div onclick="ouvrirDetailOperation('Virement mensuel #4 reçu de la part de DEVMEM S.A', '+ 16 484,10 MAD', '13 oct. 2026', 'positive')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
@@ -925,7 +1083,6 @@
                     <span class="font-black text-green-600 text-sm whitespace-nowrap shrink-0 pl-2">+ 16 484,10 MAD</span>
                 </div>
 
-                <!-- VIR. WEB RECU DE ABALLAGH -->
                 <div onclick="ouvrirDetailOperation('VIR. WEB RECU DE ABALLAGH', '+ 3 850,00 MAD', '10 oct. 2026', 'positive')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
@@ -939,7 +1096,6 @@
                     <span class="font-black text-green-600 text-sm whitespace-nowrap shrink-0 pl-2">+ 3 850,00 MAD</span>
                 </div>
 
-                <!-- HOSTINGER HEBERGEMENT -->
                 <div onclick="ouvrirDetailOperation('HOSTINGER HEBERGEMENT', '- 3 843,39 MAD', '10 oct. 2026', 'negative')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-full bg-[#eb5545] flex items-center justify-center text-white shrink-0">
@@ -953,7 +1109,6 @@
                     <span class="font-black text-red-600 text-sm whitespace-nowrap shrink-0 pl-2">- 3 843,39 MAD</span>
                 </div>
 
-                <!-- Virement effectué par M. Memphis Doku -->
                 <div onclick="ouvrirDetailOperation('Virement effectué par M. Memphis Doku', '+ 3 852,10 MAD', '09 oct. 2026', 'positive')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
@@ -967,7 +1122,6 @@
                     <span class="font-black text-green-600 text-sm whitespace-nowrap shrink-0 pl-2">+ 3 852,10 MAD</span>
                 </div>
 
-                <!-- Fiverr commission -->
                 <div onclick="ouvrirDetailOperation('Fiverr commission', '+ 13 206,80 MAD', '01 oct. 2026', 'positive')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
@@ -981,10 +1135,8 @@
                     <span class="font-black text-green-600 text-sm whitespace-nowrap shrink-0 pl-2">+ 13 206,80 MAD</span>
                 </div>
 
-                <!-- Section Septembre 2026 -->
                 <h3 class="text-base font-extrabold text-gray-800 px-1 pt-2">Septembre 2026</h3>
 
-                <!-- Virement mensuel #3 -->
                 <div onclick="ouvrirDetailOperation('Virement mensuel #3 reçu de la part de DEVMEM S.A', '+ 16 071,45 MAD', '13 sep. 2026', 'positive')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
@@ -998,7 +1150,6 @@
                     <span class="font-black text-green-600 text-sm whitespace-nowrap shrink-0 pl-2">+ 16 071,45 MAD</span>
                 </div>
 
-                <!-- Fiverr commission -->
                 <div onclick="ouvrirDetailOperation('Fiverr commission', '+ 26 961,70 MAD', '01 sep. 2026', 'positive')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
@@ -1012,10 +1163,8 @@
                     <span class="font-black text-green-600 text-sm whitespace-nowrap shrink-0 pl-2">+ 26 961,70 MAD</span>
                 </div>
 
-                <!-- Section Août 2026 -->
                 <h3 class="text-base font-extrabold text-gray-800 px-1 pt-2">Août 2026</h3>
 
-                <!-- Virement mensuel #2 -->
                 <div onclick="ouvrirDetailOperation('Virement mensuel #2 reçu de la part de DEVMEM S.A', '+ 16 071,45 MAD', '13 août 2026', 'positive')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
@@ -1029,7 +1178,6 @@
                     <span class="font-black text-green-600 text-sm whitespace-nowrap shrink-0 pl-2">+ 16 071,45 MAD</span>
                 </div>
 
-                <!-- Recharge effectuée par Memphis Doku -->
                 <div onclick="ouvrirDetailOperation('Recharge effectuée par Memphis Doku', '+ 3 602,77 MAD', '13 août 2026', 'positive')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
@@ -1121,7 +1269,6 @@
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
                         </button>
                         <h2 class="text-xl font-extrabold text-gray-900 tracking-tight">Virement</h2>
-                        <!-- Icône Horloge d'historique ajoutée -->
                         <button onclick="switchAppViewWithLoading('mes-virements')" class="text-appRed hover:opacity-80 p-1" title="Mes virements">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                         </button>
@@ -1147,13 +1294,11 @@
                             <button class="flex-1 py-2.5 rounded-full text-sm font-bold text-gray-500 hover:text-gray-800 transition">Favoris</button>
                         </div>
 
-                        <!-- Notification d'avertissement DGI -->
                         <div id="dgi-warning-banner" class="bg-amber-50 border border-amber-300 rounded-2xl p-3.5 flex items-start space-x-3 text-amber-900 shadow-sm">
                             <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                             <p class="text-[11px] font-semibold leading-relaxed">Les virements depuis ce compte professionnel sont suspendus pour le moment en attendant la confirmation de la DGI.</p>
                         </div>
 
-                        <!-- Carte du compte émetteur cliquable -->
                         <div onclick="toggleCompteModal()" class="bg-white border border-gray-100 shadow-[0_2px_12px_rgba(0,0,0,0.06)] rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                             <div class="flex items-center space-x-3.5">
                                 <div id="emetteur-icon-bg" class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0">
@@ -1162,7 +1307,7 @@
                                 <div>
                                     <h4 id="emetteur-title" class="font-bold text-gray-900 text-sm">Compte Professionnel</h4>
                                     <p id="emetteur-rib" class="text-xs text-gray-400 font-mono mt-0.5">Mastercard : 5311401000460298</p>
-                                    <p id="emetteur-solde" class="text-sm font-extrabold text-blue-600 mt-1">158 747,57 DH</p>
+                                    <p id="emetteur-solde" class="text-sm font-extrabold text-blue-600 mt-1">211 133,93 DH</p>
                                 </div>
                             </div>
                             <div class="text-attijariRed font-bold">
@@ -1190,7 +1335,7 @@
                     </div>
                 </div>
 
-                <!-- VUE : "Mes virements" (Historique des virements avec onglets mis à jour) -->
+                <!-- VUE : "Mes virements" -->
                 <div id="view-mes-virements" class="app-view h-full flex-col bg-white relative">
                     <div class="px-5 py-4 flex items-center justify-between border-b border-gray-100 bg-white">
                         <button onclick="switchAppViewWithLoading('etape1-virement')" class="text-appRed hover:opacity-80">
@@ -1212,9 +1357,7 @@
 
                     <div class="flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50/50">
                         
-                        <!-- Contenu de l'onglet Traités -->
                         <div id="content-virements-traites" class="hidden space-y-4">
-                            <!-- Octobre 2026 -->
                             <h3 class="text-xs font-extrabold text-gray-400 uppercase tracking-wider px-1">Octobre 2026</h3>
                             
                             <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between">
@@ -1234,13 +1377,9 @@
                             </div>
                         </div>
 
-                        <!-- Contenu de l'onglet Planifiés (Mis à jour selon votre photo et rendu cliquable) -->
                         <div id="content-virements-planif" class="space-y-4">
-                            
-                            <!-- Novembre 2026 -->
                             <h3 class="text-xs font-extrabold text-gray-400 uppercase tracking-wider px-1">Novembre 2026</h3>
 
-                            <!-- Opération ABALLAGH ABDERRAHIM (Rendue cliquable pour aller vers la vue détaillée) -->
                             <div onclick="ouvrirDetailVirementEnCours('ABALLAGH ABDERRAHIM', '50 000,00 DH', '09/11/2026', 'En cours de traitement', 'Remboursement d\'une dette', '007450000713330040278206')" class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                                 <div class="flex items-center space-x-3">
                                     <div class="w-10 h-10 rounded-full bg-[#84c5d6] text-white flex items-center justify-center shrink-0">
@@ -1259,17 +1398,15 @@
                                     <button class="text-appRed font-bold text-xl px-1">⋮</button>
                                 </div>
                             </div>
-
                         </div>
 
-                        <!-- Contenu de l'onglet Permanents -->
                         <div id="content-virements-perm" class="hidden text-center py-12 text-gray-400 text-sm font-medium">
                             Aucun ordre permanent actif.
                         </div>
                     </div>
                 </div>
 
-                <!-- VUE : DÉTAIL D'UN VIREMENT EN COURS (Ajouté) -->
+                <!-- VUE : DÉTAIL D'UN VIREMENT EN COURS -->
                 <div id="view-detail-virement-cours" class="app-view h-full flex-col bg-white relative">
                     <div class="px-5 py-4 flex items-center justify-between border-b border-gray-100 bg-white">
                         <button onclick="switchAppViewWithLoading('mes-virements')" class="text-appRed">
@@ -1605,7 +1742,7 @@
                                     <span class="text-xs font-bold text-appRed">Partager</span>
                                 </button>
                                 <button class="bg-white border border-gray-200 rounded-2xl p-4 flex flex-col items-center justify-center shadow-sm hover:bg-gray-50 transition">
-                                    <svg class="w-6 h-6 text-appRed mb-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                                    <svg class="w-6 h-6 text-appRed mb-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
                                     <span class="text-xs font-bold text-appRed">Ajouter aux favoris</span>
                                 </button>
                             </div>
@@ -1792,7 +1929,6 @@
 
         <!-- ONGLET : AIDE ET SUPPORT -->
         <div id="tab-aide-support" class="tab-content p-4 md:p-8 max-w-md mx-auto w-full">
-            <!-- En-tête -->
             <div class="flex items-center justify-between mb-6 pt-1">
                 <button onclick="switchTab('dashboard')" class="text-appRed p-1 hover:opacity-80 transition">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -1803,9 +1939,7 @@
                 <div class="w-8"></div>
             </div>
 
-            <!-- Liste des options -->
             <div class="space-y-3.5">
-                <!-- 1. Opposer une carte ? -->
                 <div class="bg-white rounded-2xl px-4 py-4 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-gray-100/80 flex items-center justify-between cursor-pointer hover:border-gray-200 transition">
                     <div class="flex items-center space-x-4">
                         <div class="w-11 h-11 rounded-full bg-[#fdeceb] text-appRed flex items-center justify-center shrink-0">
@@ -1823,7 +1957,6 @@
                     </svg>
                 </div>
 
-                <!-- 2. Gérer mes réclamations -->
                 <div onclick="ouvrirReclamations()" class="bg-white rounded-2xl px-4 py-4 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-gray-100/80 flex items-center justify-between cursor-pointer hover:border-gray-200 transition">
                     <div class="flex items-center space-x-4">
                         <div class="w-11 h-11 rounded-full bg-[#fdeceb] text-appRed flex items-center justify-center shrink-0">
@@ -1840,7 +1973,6 @@
                     </svg>
                 </div>
 
-                <!-- 3. Nous contacter -->
                 <div class="bg-white rounded-2xl px-4 py-4 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-gray-100/80 flex items-center justify-between cursor-pointer hover:border-gray-200 transition">
                     <div class="flex items-center space-x-4">
                         <div class="w-11 h-11 rounded-full bg-[#fdeceb] text-appRed flex items-center justify-center shrink-0">
@@ -1857,7 +1989,6 @@
                     </svg>
                 </div>
 
-                <!-- 4. Contacter mon conseiller (avec point rouge) -->
                 <div class="bg-white rounded-2xl px-4 py-4 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-gray-100/80 flex items-center justify-between cursor-pointer hover:border-gray-200 transition">
                     <div class="flex items-center space-x-4">
                         <div class="relative w-11 h-11 rounded-full bg-[#fdeceb] text-appRed flex items-center justify-center shrink-0">
@@ -1873,7 +2004,6 @@
                     </svg>
                 </div>
 
-                <!-- 5. Clôturer mon compte -->
                 <div class="bg-white rounded-2xl px-4 py-4 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-gray-100/80 flex items-center justify-between cursor-pointer hover:border-gray-200 transition">
                     <div class="flex items-center space-x-4">
                         <div class="w-11 h-11 rounded-full bg-[#fdeceb] text-appRed flex items-center justify-center shrink-0">
@@ -1889,7 +2019,6 @@
                     </svg>
                 </div>
 
-                <!-- 6. Trouver une Agence -->
                 <div class="bg-white rounded-2xl px-4 py-4 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-gray-100/80 flex items-center justify-between cursor-pointer hover:border-gray-200 transition">
                     <div class="flex items-center space-x-4">
                         <div class="w-11 h-11 rounded-full bg-[#fdeceb] text-appRed flex items-center justify-center shrink-0">
@@ -1904,7 +2033,6 @@
                     </svg>
                 </div>
 
-                <!-- 7. Autres informations utiles -->
                 <div class="bg-white rounded-2xl px-4 py-4 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-gray-100/80 flex items-center justify-between cursor-pointer hover:border-gray-200 transition">
                     <div class="flex items-center space-x-4">
                         <div class="w-11 h-11 rounded-full bg-[#fdeceb] text-appRed flex items-center justify-center shrink-0">
@@ -1926,7 +2054,6 @@
         <div id="tab-reclamations" class="tab-content bg-white min-h-full flex flex-col justify-between relative">
             <div class="max-w-md mx-auto w-full flex-1 flex flex-col justify-between bg-white px-4 pt-4 pb-6">
                 <div>
-                    <!-- En-tête -->
                     <div class="flex items-center justify-between mb-8 pt-1">
                         <button onclick="ouvrirAideEtSupport()" class="text-appRed p-1 hover:opacity-80 transition">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -1937,7 +2064,6 @@
                         <div class="w-8"></div>
                     </div>
 
-                    <!-- Ligne de réclamation cliquable -->
                     <div onclick="ouvrirDetailReclamation()" class="pb-4 border-b border-gray-200/80 flex items-start justify-between px-1 cursor-pointer hover:bg-gray-50/70 transition">
                         <span class="text-xs text-[#3b384e] font-normal">19/11/2026</span>
                         <div class="text-right leading-snug">
@@ -1947,7 +2073,6 @@
                     </div>
                 </div>
 
-                <!-- Bouton Nouvelle réclamation -->
                 <div class="pt-8">
                     <button class="w-full bg-[#eb5545] text-white font-bold py-3.5 rounded-full text-sm shadow-sm hover:bg-red-600 transition">
                         Nouvelle réclamation
@@ -1959,7 +2084,6 @@
         <!-- ONGLET : DÉTAIL RÉCLAMATION -->
         <div id="tab-detail-reclamation" class="tab-content bg-white min-h-full">
             <div class="max-w-md mx-auto w-full bg-white px-4 pt-4 pb-10 space-y-4">
-                <!-- En-tête -->
                 <div class="flex items-center justify-between mb-4 pt-1">
                     <button onclick="ouvrirReclamations()" class="text-appRed p-1 hover:opacity-80 transition shrink-0">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -1970,7 +2094,6 @@
                     <div class="w-8 shrink-0"></div>
                 </div>
 
-                <!-- Bulle utilisateur (AS) -->
                 <div class="flex items-start justify-end space-x-2.5 pl-4">
                     <div class="bg-[#fdf2f1] rounded-2xl px-4 py-3.5 text-left flex-1">
                         <span class="block text-xs text-[#6e6b7b] mb-2">19/11/2026</span>
@@ -1986,7 +2109,6 @@
                     </div>
                 </div>
 
-                <!-- Bulle conseiller (Walid) #1 -->
                 <div class="bg-[#fbf6ee] rounded-2xl px-4 py-3.5 mr-4 space-y-2">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center space-x-2">
@@ -2007,7 +2129,6 @@
                     </p>
                 </div>
 
-                <!-- Bulle conseiller (Walid) #2 -->
                 <div class="bg-[#fbf6ee] rounded-2xl px-4 py-3.5 mr-4 space-y-2">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center space-x-2">
@@ -2067,7 +2188,6 @@
                         <span id="detail-date-operation" class="block text-sm font-extrabold text-gray-900 mt-0.5">15/10/2026</span>
                     </div>
 
-                    <!-- Champ RIB dynamique optionnel pour les virements sortants -->
                     <div id="detail-rib-container" class="hidden">
                         <span class="block text-xs font-bold text-gray-400">RIB Bénéficiaire</span>
                         <span id="detail-rib-valeur" class="block text-sm font-extrabold text-gray-900 mt-0.5 font-mono"></span>
@@ -2091,7 +2211,6 @@
     <!-- MODAL DE NOTIFICATIONS -->
     <div id="modal-notifications" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-2 sm:p-4">
         <div class="bg-white rounded-3xl max-w-md w-full h-[90vh] max-h-[700px] shadow-2xl flex flex-col overflow-hidden relative animate-fadeIn">
-            <!-- En-tête des notifications -->
             <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between bg-white shrink-0">
                 <button onclick="toggleNotificationsModal()" class="text-appRed p-1 hover:bg-red-50 rounded-full transition">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
@@ -2107,15 +2226,10 @@
                 </div>
             </div>
 
-            <!-- Contenu scrollable de la liste des notifications -->
             <div class="flex-1 overflow-y-auto p-4 space-y-6 bg-gray-50/50">
-                
-                <!-- Section 16 Oct. 2026 -->
                 <div>
                     <h3 class="text-sm font-extrabold text-gray-700 mb-3 px-1">16 Oct. 2026</h3>
                     <div class="space-y-3">
-                        
-                        <!-- Notification 1 -->
                         <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-start justify-between relative">
                             <div class="flex items-start space-x-3 pr-2">
                                 <div class="relative shrink-0 mt-0.5">
@@ -2133,7 +2247,6 @@
                             <button class="text-appRed font-bold text-lg px-1 shrink-0">⋮</button>
                         </div>
 
-                        <!-- Notification 2 -->
                         <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-start justify-between relative">
                             <div class="flex items-start space-x-3 pr-2">
                                 <div class="relative shrink-0 mt-0.5">
@@ -2151,7 +2264,6 @@
                             <button class="text-appRed font-bold text-lg px-1 shrink-0">⋮</button>
                         </div>
 
-                        <!-- Notification 3 -->
                         <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-start justify-between relative">
                             <div class="flex items-start space-x-3 pr-2">
                                 <div class="relative shrink-0 mt-0.5">
@@ -2168,16 +2280,12 @@
                             </div>
                             <button class="text-appRed font-bold text-lg px-1 shrink-0">⋮</button>
                         </div>
-
                     </div>
                 </div>
 
-                <!-- Section 15 Oct. 2026 -->
                 <div>
                     <h3 class="text-sm font-extrabold text-gray-700 mb-3 px-1">15 Oct. 2026</h3>
                     <div class="space-y-3">
-                        
-                        <!-- Notification 4 -->
                         <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-start justify-between relative">
                             <div class="flex items-start space-x-3 pr-2">
                                 <div class="relative shrink-0 mt-0.5">
@@ -2195,7 +2303,6 @@
                             <button class="text-appRed font-bold text-lg px-1 shrink-0">⋮</button>
                         </div>
 
-                        <!-- Notification 5 -->
                         <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-start justify-between relative">
                             <div class="flex items-start space-x-3 pr-2">
                                 <div class="relative shrink-0 mt-0.5">
@@ -2213,7 +2320,6 @@
                             <button class="text-appRed font-bold text-lg px-1 shrink-0">⋮</button>
                         </div>
 
-                        <!-- Notification 6 -->
                         <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-start justify-between relative">
                             <div class="flex items-start space-x-3 pr-2">
                                 <div class="relative shrink-0 mt-0.5">
@@ -2230,10 +2336,8 @@
                             </div>
                             <button class="text-appRed font-bold text-lg px-1 shrink-0">⋮</button>
                         </div>
-
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
@@ -2247,8 +2351,7 @@
             </div>
             
             <div class="space-y-3">
-                <!-- Option 1 : Compte Chèque -->
-                <div onclick="selectionnerCompte('compte-cheque', 'Compte chèque', '000713N300400592', '5,71 dh')" class="border border-gray-200 rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
+                <div onclick="selectionnerCompte('compte-cheque', 'Compte chèque', '000713N300400592', '12,55 dh')" class="border border-gray-200 rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5">
                         <div class="w-11 h-11 rounded-xl bg-appRed text-white flex items-center justify-center font-bold text-sm">C</div>
                         <div>
@@ -2256,156 +2359,161 @@
                             <p class="text-xs text-gray-400 font-mono">000713N300400592</p>
                         </div>
                     </div>
-                    <span class="text-xs font-bold text-gray-900 bg-gray-100 px-2.5 py-1 rounded-full">5,71 dh</span>
+                    <span class="text-xs font-bold text-gray-900 bg-gray-100 px-2.5 py-1 rounded-full">12,55 dh</span>
                 </div>
 
-                <!-- Option 2 : Compte Professionnel -->
-                <div onclick="selectionnerCompte('compte-pro', 'Compte Professionnel', '5311401000460298', '158 747,57 DH')" class="border border-gray-200 rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
+                <div onclick="selectionnerCompte('compte-pro', 'Compte Professionnel', '5311401000460298', '211 133,93 MAD')" class="border-2 border-blue-500 bg-blue-50/40 rounded-2xl p-4 flex items-center justify-between cursor-pointer">
                     <div class="flex items-center space-x-3.5">
                         <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm">P</div>
                         <div>
                             <h4 class="font-bold text-gray-900 text-sm">Compte Professionnel</h4>
-                            <p class="text-xs text-gray-400 font-mono">Mastercard : 5311401000460298</p>
+                            <p class="text-xs text-gray-400 font-mono">5311401000460298</p>
                         </div>
                     </div>
-                    <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">158 747,57 DH</span>
+                    <span class="text-xs font-bold text-blue-700 bg-blue-100 px-2.5 py-1 rounded-full">211 133,93 MAD</span>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Barre de navigation inférieure mobile -->
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-4 py-2 flex justify-between items-center z-40 shadow-lg rounded-t-3xl">
-        <button onclick="switchTab('dashboard')" class="flex flex-col items-center text-gray-700 focus:outline-none">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
-            <span class="text-[11px] font-medium mt-1">Accueil</span>
-        </button>
-
-        <button onclick="switchTab('comptes')" class="flex flex-col items-center text-gray-500 hover:text-gray-700 focus:outline-none">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
-            <span class="text-[11px] font-medium mt-1">Comptes</span>
-        </button>
-
-        <div class="relative -top-5">
-            <button onclick="switchTab('virements')" class="w-16 h-16 rounded-full bg-[#161d28] text-white flex items-center justify-center shadow-xl border-4 border-white focus:outline-none hover:bg-black transition">
-                <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 10h6m-6 4h6"></path></svg>
+    <!-- BARRE DE NAVIGATION INFÉRIEURE (Bottom Nav) -->
+    <nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-30 shadow-[0_-4px_15px_rgba(0,0,0,0.05)]">
+        <div class="max-w-3xl mx-auto flex justify-around items-center h-16 px-2">
+            
+            <button onclick="switchTab('dashboard')" id="nav-dashboard" class="flex flex-col items-center justify-center w-16 h-full text-appRed">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                <span class="text-[11px] font-bold mt-1">Accueil</span>
             </button>
+
+            <button onclick="switchTab('comptes')" id="nav-comptes" class="flex flex-col items-center justify-center w-16 h-full text-gray-400 hover:text-gray-600">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                <span class="text-[11px] font-bold mt-1">Comptes</span>
+            </button>
+
+            <button onclick="switchTab('virements')" id="nav-virements" class="flex flex-col items-center justify-center w-16 h-full text-gray-400 hover:text-gray-600">
+                <div class="w-10 h-10 rounded-full bg-gray-900 text-white flex items-center justify-center shadow-md -mt-3 border-2 border-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                </div>
+            </button>
+
+            <button onclick="switchTab('cartes')" id="nav-cartes" class="flex flex-col items-center justify-center w-16 h-full text-gray-400 hover:text-gray-600">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                <span class="text-[11px] font-bold mt-1">Cartes</span>
+            </button>
+
+            <button onclick="toggleMobileMenu()" id="nav-menu" class="flex flex-col items-center justify-center w-16 h-full text-gray-400 hover:text-gray-600">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                <span class="text-[11px] font-bold mt-1">Menu</span>
+            </button>
+
         </div>
-
-        <button onclick="switchTab('cartes')" class="flex flex-col items-center text-gray-500 hover:text-gray-700 focus:outline-none">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
-            <span class="text-[11px] font-medium mt-1">Cartes</span>
-        </button>
-
-        <button onclick="toggleMobileMenu()" class="flex flex-col items-center text-appRed focus:outline-none">
-            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z"/></svg>
-            <span class="text-[11px] font-bold mt-1">Menu</span>
-        </button>
     </nav>
 
-    <!-- Scripts de navigation et logique interactive -->
+    <!-- JAVASCRIPT -->
     <script>
-        let soldesMasques = false;
-        let selectedCompteType = 'compte-pro';
-        let selectedBeneficiaryName = "WAHBI AMMAR";
-        let currentPin = "";
-        const motDePasseCorrect = "Marrakech123@";
-
-        function toggleNotificationsModal() {
-            const modal = document.getElementById('modal-notifications');
-            const badge = document.getElementById('notif-badge');
-            modal.classList.toggle('hidden');
-            if (badge && !modal.classList.contains('hidden')) {
-                badge.classList.add('hidden');
-            }
-        }
-
-        function showLoading(callback) {
+        function showLoading(callback, duration = 650) {
             const popup = document.getElementById('global-loading-popup');
             popup.classList.remove('hidden');
             popup.classList.add('flex');
-            
             setTimeout(() => {
                 popup.classList.remove('flex');
                 popup.classList.add('hidden');
-                if (callback) callback();
-            }, 2000);
+                if (typeof callback === 'function') callback();
+            }, duration);
         }
 
-        const passwordInput = document.getElementById('login-password');
-        const btnConnexion = document.getElementById('btn-connexion');
-        const passwordLabel = document.getElementById('password-label');
-
-        passwordInput.addEventListener('input', function() {
-            if (this.value.length > 0) {
-                this.classList.remove('py-3.5', 'border-gray-200');
-                this.classList.add('pt-5', 'pb-2', 'border-appRed', 'text-xl', 'tracking-widest'); 
-                this.removeAttribute('placeholder');
-                if(passwordLabel) passwordLabel.classList.remove('hidden');
-                
-                btnConnexion.className = "w-full bg-appRed text-white font-extrabold py-3.5 rounded-2xl text-[15px] shadow-md hover:bg-red-600 transition cursor-pointer";
-            } else {
-                this.classList.add('py-3.5', 'border-gray-200');
-                this.classList.remove('pt-5', 'pb-2', 'border-appRed', 'text-xl', 'tracking-widest');
-                this.setAttribute('placeholder', 'Mot de passe');
-                if(passwordLabel) passwordLabel.classList.add('hidden');
-                
-                btnConnexion.className = "w-full bg-[#e5e7eb] text-gray-400 font-extrabold py-3.5 rounded-2xl text-[15px] shadow-sm transition cursor-pointer";
-            }
-        });
-
-        function togglePasswordVisibility() {
-            const pwdField = document.getElementById('login-password');
-            const eyeIcon = document.getElementById('eye-icon-login');
-            if (pwdField.type === "password") {
-                pwdField.type = "text";
-                eyeIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a10.05 10.05 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.542 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path>`;
-            } else {
-                pwdField.type = "password";
-                eyeIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>`;
+        function afficherPromoTravel() {
+            const modal = document.getElementById('modal-promo-travel');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
             }
         }
 
-        function tentativeConnexion() {
-            const pwdVal = passwordInput.value;
-            if (pwdVal === motDePasseCorrect || pwdVal.length > 0) { 
-                if (pwdVal !== motDePasseCorrect && pwdVal !== "") {
-                    alert("Mot de passe incorrect. Veuillez entrer : Marrakech123@");
-                    return;
-                }
-                showLoading(() => {
-                    connexionSucces();
-                });
+        function fermerPromoTravel() {
+            const modal = document.getElementById('modal-promo-travel');
+            if (modal) {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
             }
+        }
+
+        function ouvrirOffreHotel() {
+            fermerPromoTravel();
+            window.open('https://www.attijariwafabank.com/fr/espace-media/actualites/votre-voyage-letranger-en-toute-serenite-avec-attijariwafa-bank?amp', '_blank');
         }
 
         function connexionSucces() {
             document.getElementById('login-screen').classList.add('hidden');
+            afficherPromoTravel();
+        }
+
+        const pwdInput = document.getElementById('login-password');
+        const pwdLabel = document.getElementById('password-label');
+        const btnConnexion = document.getElementById('btn-connexion');
+
+        function verifierChampsConnexion() {
+            const val = pwdInput.value.trim();
+
+            if (val.length > 0) {
+                pwdLabel.classList.remove('hidden');
+                pwdInput.classList.remove('pt-3.5', 'pb-3.5');
+                pwdInput.classList.add('pt-5', 'pb-2');
+            } else {
+                pwdLabel.classList.add('hidden');
+                pwdInput.classList.remove('pt-5', 'pb-2');
+                pwdInput.classList.add('pt-3.5', 'pb-3.5');
+            }
+
+            if (val.length > 0) {
+                btnConnexion.classList.remove('bg-[#e5e7eb]', 'text-gray-400');
+                btnConnexion.classList.add('bg-[#eb5545]', 'text-white', 'hover:bg-red-600');
+            } else {
+                btnConnexion.classList.remove('bg-[#eb5545]', 'text-white', 'hover:bg-red-600');
+                btnConnexion.classList.add('bg-[#e5e7eb]', 'text-gray-400');
+            }
+        }
+
+        pwdInput.addEventListener('input', verifierChampsConnexion);
+        pwdInput.addEventListener('change', verifierChampsConnexion);
+        pwdInput.addEventListener('keyup', verifierChampsConnexion);
+
+        function togglePasswordVisibility() {
+            const isPwd = pwdInput.type === 'password';
+            pwdInput.type = isPwd ? 'text' : 'password';
+            const eyeIcon = document.getElementById('eye-icon-login');
+            eyeIcon.style.opacity = isPwd ? '1' : '0.6';
+        }
+
+        function tentativeConnexion() {
+            const val = pwdInput.value;
+            if (val.length > 0) {
+                showLoading(() => { connexionSucces(); });
+            } else {
+                alert("Veuillez saisir votre mot de passe");
+            }
         }
 
         function deconnecter() {
-            document.getElementById('login-password').value = "";
-            passwordInput.classList.add('py-3.5', 'border-gray-200');
-            passwordInput.classList.remove('pt-5', 'pb-2', 'border-appRed', 'text-xl', 'tracking-widest');
-            passwordInput.setAttribute('placeholder', 'Mot de passe');
-            if(passwordLabel) passwordLabel.classList.add('hidden');
-            
-            btnConnexion.className = "w-full bg-[#e5e7eb] text-gray-400 font-extrabold py-3.5 rounded-2xl text-[15px] shadow-sm transition cursor-pointer";
-            document.getElementById('login-screen').classList.remove('hidden');
-            closeMobileMenuIfNeeded();
+            showLoading(() => {
+                pwdInput.value = '';
+                verifierChampsConnexion();
+                fermerPromoTravel();
+                document.getElementById('login-screen').classList.remove('hidden');
+                const sidebar = document.getElementById('sidebar');
+                sidebar.classList.add('-translate-x-full');
+                document.getElementById('sidebar-overlay').classList.add('hidden');
+            });
         }
 
         function toggleMobileMenu() {
             const sidebar = document.getElementById('sidebar');
             const overlay = document.getElementById('sidebar-overlay');
-            sidebar.classList.toggle('-translate-x-full');
-            overlay.classList.toggle('hidden');
-        }
-
-        function closeMobileMenuIfNeeded() {
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('sidebar-overlay');
-            if (window.innerWidth < 768 && !sidebar.classList.contains('-translate-x-full')) {
+            const isHidden = sidebar.classList.contains('-translate-x-full');
+            if (isHidden) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
                 sidebar.classList.add('-translate-x-full');
                 overlay.classList.add('hidden');
             }
@@ -2414,349 +2522,348 @@
         function togglePaiementsMenu() {
             const submenu = document.getElementById('paiements-submenu');
             const arrow = document.getElementById('paiements-arrow');
-            submenu.classList.toggle('hidden');
-            arrow.classList.toggle('rotate-180');
-        }
-
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
-            document.querySelectorAll('.app-view').forEach(view => view.classList.remove('active'));
-            document.getElementById('tab-' + tabId).classList.add('active');
-            
-            if (tabId === 'virements') {
-                document.getElementById('view-etape1-virement').classList.add('active');
+            if (submenu.classList.contains('hidden')) {
+                submenu.classList.remove('hidden');
+                arrow.classList.remove('rotate-90');
+            } else {
+                submenu.classList.add('hidden');
+                arrow.classList.add('rotate-90');
             }
-            
-            closeMobileMenuIfNeeded();
         }
 
-        function ouvrirAideEtSupport() {
+        function switchTab(tabName) {
             showLoading(() => {
-                switchTab('aide-support');
-            });
-        }
-
-        function ouvrirReclamations() {
-            showLoading(() => {
-                switchTab('reclamations');
-            });
-        }
-
-        function ouvrirDetailReclamation() {
-            showLoading(() => {
-                switchTab('detail-reclamation');
+                document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+                document.getElementById('tab-' + tabName).classList.add('active');
+                
+                document.querySelectorAll('nav[id="bottom-nav"] button').forEach(btn => {
+                    btn.classList.remove('text-appRed');
+                    btn.classList.add('text-gray-400');
+                });
+                const activeNav = document.getElementById('nav-' + tabName);
+                if (activeNav) {
+                    activeNav.classList.remove('text-gray-400');
+                    activeNav.classList.add('text-appRed');
+                }
+                
+                if(window.innerWidth < 768) {
+                    const sidebar = document.getElementById('sidebar');
+                    if(!sidebar.classList.contains('-translate-x-full')) {
+                        toggleMobileMenu();
+                    }
+                }
             });
         }
 
         function ouvrirCompteProfessionnel() {
-            showLoading(() => {
-                switchTab('transactions-pro');
-            });
+            switchTab('transactions-pro');
         }
 
-        function ouvrirDetailOperation(titre, montant, date, type, ribBeneficiaire = null) {
-            document.getElementById('detail-titre').innerText = titre;
-            document.getElementById('detail-montant').innerText = montant;
-            document.getElementById('detail-montant-bas').innerText = montant;
-            document.getElementById('detail-date-valeur').innerText = date;
-            document.getElementById('detail-date-operation').innerText = date;
+        function ouvrirAideEtSupport() {
+            switchTab('aide-support');
+        }
 
-            const ribContainer = document.getElementById('detail-rib-container');
-            const ribValeur = document.getElementById('detail-rib-valeur');
+        function ouvrirReclamations() {
+            switchTab('reclamations');
+        }
 
-            if (ribBeneficiaire) {
-                ribValeur.innerText = ribBeneficiaire;
-                ribContainer.classList.remove('hidden');
-            } else {
-                ribContainer.classList.add('hidden');
-            }
-
-            const montantEl = document.getElementById('detail-montant');
-            if(type === 'positive') {
-                montantEl.className = "text-3xl font-black text-green-600 tracking-tight";
-            } else {
-                montantEl.className = "text-3xl font-black text-red-600 tracking-tight";
-            }
-
-            showLoading(() => {
-                document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
-                const detailView = document.getElementById('view-detail-operation');
-                detailView.classList.add('active');
-            });
+        function ouvrirDetailReclamation() {
+            switchTab('detail-reclamation');
         }
 
         function switchCartesTab(type) {
-            const btnPhys = document.getElementById('btn-cartes-physiques');
-            const btnVirt = document.getElementById('btn-cartes-virtuelles');
-            const contPhys = document.getElementById('container-cartes-physiques');
-            const contVirt = document.getElementById('container-cartes-virtuelles');
+            showLoading(() => {
+                const btnPhy = document.getElementById('btn-cartes-physiques');
+                const btnVir = document.getElementById('btn-cartes-virtuelles');
+                const contPhy = document.getElementById('container-cartes-physiques');
+                const contVir = document.getElementById('container-cartes-virtuelles');
 
-            if (type === 'physiques') {
-                btnPhys.className = "flex-1 py-2.5 rounded-full text-sm font-bold bg-appRed text-white shadow-sm transition";
-                btnVirt.className = "flex-1 py-2.5 rounded-full text-sm font-bold text-gray-500 hover:text-gray-800 transition";
-                contPhys.classList.remove('hidden');
-                contVirt.classList.add('hidden');
+                if (type === 'physiques') {
+                    btnPhy.className = 'flex-1 py-2.5 rounded-full text-sm font-bold bg-appRed text-white shadow-sm transition';
+                    btnVir.className = 'flex-1 py-2.5 rounded-full text-sm font-bold text-gray-500 hover:text-gray-800 transition';
+                    contPhy.classList.remove('hidden');
+                    contVir.classList.add('hidden');
+                } else {
+                    btnVir.className = 'flex-1 py-2.5 rounded-full text-sm font-bold bg-appRed text-white shadow-sm transition';
+                    btnPhy.className = 'flex-1 py-2.5 rounded-full text-sm font-bold text-gray-500 hover:text-gray-800 transition';
+                    contVir.classList.remove('hidden');
+                    contPhy.classList.add('hidden');
+                }
+            });
+        }
+
+        function switchAppView(viewName) {
+            document.querySelectorAll('.app-view').forEach(el => el.classList.remove('active'));
+            document.getElementById('view-' + viewName).classList.add('active');
+        }
+
+        function switchAppViewWithLoading(viewName) {
+            showLoading(() => {
+                switchAppView(viewName);
+            });
+        }
+
+        function toggleNotificationsModal() {
+            const modal = document.getElementById('modal-notifications');
+            if(modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                document.getElementById('notif-badge').classList.add('hidden');
             } else {
-                btnVirt.className = "flex-1 py-2.5 rounded-full text-sm font-bold bg-appRed text-white shadow-sm transition";
-                btnPhys.className = "flex-1 py-2.5 rounded-full text-sm font-bold text-gray-500 hover:text-gray-800 transition";
-                contVirt.classList.remove('hidden');
-                contPhys.classList.add('hidden');
+                modal.classList.add('hidden');
             }
         }
 
-        function switchMesVirementsTab(type) {
-            const btnTraites = document.getElementById('btn-virements-traites');
-            const btnPlanif = document.getElementById('btn-virements-planif');
-            const btnPerm = document.getElementById('btn-virements-perm');
-
-            const contTraites = document.getElementById('content-virements-traites');
-            const contPlanif = document.getElementById('content-virements-planif');
-            const contPerm = document.getElementById('content-virements-perm');
-
-            btnTraites.className = "flex-1 py-2 rounded-full text-xs font-bold text-gray-500 hover:text-gray-800 transition text-center truncate";
-            btnPlanif.className = "flex-1 py-2 rounded-full text-xs font-bold text-gray-500 hover:text-gray-800 transition text-center truncate";
-            btnPerm.className = "flex-1 py-2 rounded-full text-xs font-bold text-gray-500 hover:text-gray-800 transition text-center truncate";
-
-            contTraites.classList.add('hidden');
-            contPlanif.classList.add('hidden');
-            contPerm.classList.add('hidden');
-
-            if (type === 'traites') {
-                btnTraites.className = "flex-1 py-2 rounded-full text-xs font-bold bg-appRed text-white shadow-sm transition text-center truncate";
-                contTraites.classList.remove('hidden');
-            } else if (type === 'planif') {
-                btnPlanif.className = "flex-1 py-2 rounded-full text-xs font-bold bg-appRed text-white shadow-sm transition text-center truncate";
-                contPlanif.classList.remove('hidden');
-            } else if (type === 'perm') {
-                btnPerm.className = "flex-1 py-2 rounded-full text-xs font-bold bg-appRed text-white shadow-sm transition text-center truncate";
-                contPerm.classList.remove('hidden');
-            }
-        }
-
-        function ouvrirDetailVirementEnCours(beneficiaire, montant, date, statut, motif, rib) {
-            document.getElementById('dv-montant').innerText = montant;
-            document.getElementById('dv-montant-bas').innerText = montant;
-            document.getElementById('dv-beneficiaire').innerText = beneficiaire;
-            document.getElementById('dv-beneficiaire-nom').innerText = beneficiaire;
-            document.getElementById('dv-rib').innerText = rib;
-            document.getElementById('dv-statut').innerText = statut;
-            document.getElementById('dv-date-initiation').innerText = date;
-            document.getElementById('dv-date-execution').innerText = date;
-            document.getElementById('dv-motif').innerText = motif;
-
-            switchAppViewWithLoading('detail-virement-cours');
-        }
-
+        let soldesMasques = false;
+        let savedBalances = [];
         function toggleMaskSoldes() {
             soldesMasques = !soldesMasques;
             const elements = document.querySelectorAll('.solde-val');
-            elements.forEach(el => {
-                if (!el.dataset.originalHtml) {
-                    el.dataset.originalHtml = el.innerHTML;
-                }
+            elements.forEach((el, idx) => {
                 if (soldesMasques) {
-                    el.innerHTML = `<span class="text-xl tracking-widest text-gray-500">••••••</span>`;
+                    savedBalances[idx] = el.innerHTML;
+                    el.innerHTML = '••••••';
                 } else {
-                    el.innerHTML = el.dataset.originalHtml;
+                    if (savedBalances[idx]) {
+                        el.innerHTML = savedBalances[idx];
+                    }
                 }
             });
         }
 
-        function switchAppViewWithLoading(viewId) {
-            showLoading(() => {
-                document.querySelectorAll('.app-view').forEach(v => v.classList.remove('active'));
-                document.getElementById('view-' + viewId).classList.add('active');
-                if(viewId === 'attijari-secure') {
-                    resetPin();
-                }
-            });
-        }
+        let selectedEmetteur = {
+            id: 'compte-pro',
+            nom: 'Compte Professionnel',
+            rib: '5311401000460298',
+            solde: '211 133,93 MAD',
+            isPro: true
+        };
+        let selectedBeneficiaire = null;
+        let pinDigits = [];
 
         function toggleCompteModal() {
-            document.getElementById('modal-choix-compte').classList.toggle('hidden');
+            const modal = document.getElementById('modal-choix-compte');
+            if(modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
         }
 
-        function selectionnerCompte(type, title, rib, solde) {
-            selectedCompteType = type;
-            document.getElementById('emetteur-title').innerText = title;
+        function selectionnerCompte(id, nom, rib, solde) {
+            selectedEmetteur = {
+                id: id,
+                nom: nom,
+                rib: rib,
+                solde: solde,
+                isPro: (id === 'compte-pro')
+            };
+
+            document.getElementById('emetteur-title').innerText = nom;
             document.getElementById('emetteur-rib').innerText = rib;
             document.getElementById('emetteur-solde').innerText = solde;
 
             const iconBg = document.getElementById('emetteur-icon-bg');
-            const dgiBanner = document.getElementById('dgi-warning-banner');
-            const soldeText = document.getElementById('emetteur-solde');
-
-            if (type === 'compte-pro') {
-                iconBg.className = "w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0";
-                iconBg.innerText = "P";
-                soldeText.className = "text-sm font-extrabold text-blue-600 mt-1";
-                dgiBanner.classList.remove('hidden');
+            if (selectedEmetteur.isPro) {
+                iconBg.className = 'w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0';
+                iconBg.innerText = 'P';
+                document.getElementById('dgi-warning-banner').classList.remove('hidden');
             } else {
-                iconBg.className = "w-11 h-11 rounded-xl bg-appRed text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0";
-                iconBg.innerText = "C";
-                soldeText.className = "text-sm font-extrabold text-gray-900 mt-1";
-                dgiBanner.classList.add('hidden');
+                iconBg.className = 'w-11 h-11 rounded-xl bg-appRed text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0';
+                iconBg.innerText = 'C';
+                document.getElementById('dgi-warning-banner').classList.add('hidden');
             }
 
-            document.getElementById('conf-rib-emetteur').innerText = rib;
             toggleCompteModal();
-            verifierBoutonContinuer();
+            updateContinuerButton();
         }
 
         function selectBeneficiaire(nom, rib, initials, bgColor) {
-            selectedBeneficiaryName = nom;
+            selectedBeneficiaire = { nom, rib, initials, bgColor };
             const container = document.getElementById('virement-beneficiaire-container');
             container.innerHTML = `
                 <div onclick="switchAppViewWithLoading('beneficiaires')" class="bg-white border border-gray-100 shadow-[0_2px_12px_rgba(0,0,0,0.06)] rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
-                    <div class="flex items-center space-x-3.5">
-                        <div class="relative shrink-0">
-                            <div class="w-11 h-11 rounded-full ${bgColor} text-white flex items-center justify-center font-bold text-sm">${initials}</div>
-                            <div class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-amber-500 text-white flex items-center justify-center text-[8px] font-bold shadow">🪶</div>
-                        </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full ${bgColor} text-white flex items-center justify-center font-bold text-sm shrink-0">${initials}</div>
                         <div>
                             <h4 class="font-bold text-gray-900 text-sm">${nom}</h4>
-                            <p class="text-xs text-gray-400 font-mono mt-0.5">${rib}</p>
+                            <p class="text-[11px] font-mono text-gray-400 mt-0.5">${rib}</p>
                         </div>
                     </div>
-                    <div class="text-appRed">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
-                    </div>
+                    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
                 </div>
             `;
-            document.getElementById('conf-beneficiaire').innerText = nom;
-            verifierBoutonContinuer();
             switchAppViewWithLoading('etape1-virement');
+            updateContinuerButton();
         }
 
-        function verifierBoutonContinuer() {
-            const hasBeneficiary = !document.getElementById('virement-beneficiaire-container').innerText.includes("Choisissez ou ajoutez");
+        function updateContinuerButton() {
             const btn = document.getElementById('btn-continuer');
-            if (hasBeneficiary && selectedCompteType === 'compte-cheque') {
-                btn.className = "w-full bg-[#eb5545] text-white font-extrabold py-4 rounded-2xl text-[15px] shadow-md hover:bg-red-600 transition cursor-pointer";
-                btn.disabled = false;
+            if (selectedBeneficiaire && !selectedEmetteur.isPro) {
+                btn.classList.remove('bg-gray-200', 'text-gray-400', 'cursor-not-allowed');
+                btn.classList.add('bg-[#eb5545]', 'text-white', 'hover:bg-red-600', 'cursor-pointer', 'shadow-md');
             } else {
-                btn.className = "w-full bg-gray-200 text-gray-400 font-extrabold py-4 rounded-2xl text-[15px] cursor-not-allowed transition";
-                btn.disabled = true;
+                btn.classList.remove('bg-[#eb5545]', 'text-white', 'hover:bg-red-600', 'cursor-pointer', 'shadow-md');
+                btn.classList.add('bg-gray-200', 'text-gray-400', 'cursor-not-allowed');
             }
         }
 
         function verifierEtContinuer() {
-            const btn = document.getElementById('btn-continuer');
-            if (!btn.disabled) {
-                switchAppViewWithLoading('etape2-virement');
+            if (!selectedBeneficiaire) return;
+            if (selectedEmetteur.isPro) {
+                alert("Les virements depuis le Compte Professionnel sont suspendus en attendant la confirmation de la DGI.");
+                return;
             }
+            switchAppViewWithLoading('etape2-virement');
         }
 
         function preparerEtape4() {
-            const montantVal = document.getElementById('input-montant').value || "1,00";
-            const dateExecVal = document.getElementById('input-date-execution').value || "14/10/2026";
-            
-            document.getElementById('conf-montant').innerText = montantVal + " DH";
-            document.getElementById('conf-date-execution').innerText = dateExecVal;
+            const montantVal = document.getElementById('input-montant').value || '1,00';
+            const dateExec = document.getElementById('input-date-execution').value || '14/10/2026';
+
+            document.getElementById('conf-montant').innerText = montantVal + ' DH';
+            document.getElementById('conf-rib-emetteur').innerText = selectedEmetteur.rib;
+            document.getElementById('conf-beneficiaire').innerText = selectedBeneficiaire ? selectedBeneficiaire.nom : 'WAHBI AMMAR';
+            document.getElementById('conf-date-initiation').innerText = '15/10/2026';
+            document.getElementById('conf-date-execution').innerText = dateExec;
         }
 
         function validerVirementFinal() {
+            pinDigits = [];
+            renderPinBoxes();
             switchAppViewWithLoading('attijari-secure');
         }
 
-        function resetPin() {
-            currentPin = "";
-            for(let i=0; i<6; i++) {
-                document.getElementById('pin-' + i).innerText = "";
-                document.getElementById('pin-' + i).className = "w-11 h-12 rounded-xl border-2 border-gray-200 flex items-center justify-center font-bold text-2xl text-gray-800 bg-white shadow-sm";
-            }
-        }
-
-        function appendPin(num) {
-            if(currentPin.length < 6) {
-                currentPin += num;
-                updatePinDisplay();
+        function appendPin(digit) {
+            if (pinDigits.length < 6) {
+                pinDigits.push(digit);
+                renderPinBoxes();
             }
         }
 
         function deletePin() {
-            if(currentPin.length > 0) {
-                currentPin = currentPin.slice(0, -1);
-                updatePinDisplay();
+            if (pinDigits.length > 0) {
+                pinDigits.pop();
+                renderPinBoxes();
             }
         }
 
-        function updatePinDisplay() {
-            for(let i=0; i<6; i++) {
+        function renderPinBoxes() {
+            for (let i = 0; i < 6; i++) {
                 const box = document.getElementById('pin-' + i);
-                if(i < currentPin.length) {
-                    box.innerText = "•";
-                    box.className = "w-11 h-12 rounded-xl border-2 border-appRed flex items-center justify-center font-bold text-3xl text-appRed bg-white shadow-sm";
+                if (i < pinDigits.length) {
+                    box.innerText = '•';
+                    box.classList.add('border-appRed', 'text-appRed');
                 } else {
-                    box.innerText = "";
-                    box.className = "w-11 h-12 rounded-xl border-2 border-gray-200 flex items-center justify-center font-bold text-2xl text-gray-800 bg-white shadow-sm";
+                    box.innerText = '';
+                    box.classList.remove('border-appRed', 'text-appRed');
                 }
             }
         }
 
         function confirmerCodePin() {
-            if(currentPin.length === 6) {
-                const montantVal = document.getElementById('input-montant').value || "1,00";
-                const dateExecVal = document.getElementById('input-date-execution').value || "14/10/2026";
-                
-                document.getElementById('recu-montant').innerText = montantVal + " DH";
-                document.getElementById('recu-message').innerText = `Votre virement à ${selectedBeneficiaryName} a été pris en charge.`;
-
-                ajouterTransactionHistorique(selectedBeneficiaryName, montantVal + " DH", dateExecVal);
-
-                switchAppViewWithLoading('recu-succes');
-            } else {
-                alert("Veuillez saisir votre code PIN à 6 chiffres.");
+            if (pinDigits.length < 6) {
+                alert("Veuillez saisir votre code PIN à 6 chiffres");
+                return;
             }
-        }
+            const montantVal = document.getElementById('input-montant').value || '1,00';
+            const nomBenef = selectedBeneficiaire ? selectedBeneficiaire.nom : 'WAHBI AMMAR';
 
-        function ajouterTransactionHistorique(beneficiaire, montant, date) {
-            const listPlanif = document.getElementById('content-virements-planif');
-            const newItemHtml = `
-                <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-10 h-10 rounded-full bg-[#84c5d6] text-white flex items-center justify-center shrink-0">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-gray-900 text-sm">${beneficiaire}</h4>
-                            <p class="text-xs text-gray-400 font-mono mt-0.5">${date}</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center space-x-3">
-                        <div class="text-right">
-                            <span class="font-black text-gray-900 text-sm block">${montant}</span>
-                            <span class="text-[11px] font-medium text-amber-600">En cours de traitement</span>
-                        </div>
-                        <button class="text-appRed font-bold text-xl px-1">⋮</button>
-                    </div>
-                </div>
-            `;
-            if(listPlanif) {
-                listPlanif.insertAdjacentHTML('afterbegin', newItemHtml);
-            }
+            document.getElementById('recu-montant').innerText = montantVal + ' DH';
+            document.getElementById('recu-message').innerText = 'Votre virement à ' + nomBenef + ' a été pris en charge.';
+
+            switchAppViewWithLoading('recu-succes');
         }
 
         function enregistrerNouveauBeneficiaire() {
-            const nom = document.getElementById('input-nom').value;
-            const prenom = document.getElementById('input-prenom').value;
-            const rib = document.getElementById('input-rib').value;
+            const nom = document.getElementById('input-nom').value.trim();
+            const prenom = document.getElementById('input-prenom').value.trim();
+            const rib = document.getElementById('input-rib').value.trim();
 
             if (!nom || !prenom || !rib) {
-                alert("Veuillez remplir tous les champs obligatoires.");
+                alert("Veuillez remplir le nom, le prénom et le RIB du bénéficiaire.");
                 return;
             }
 
-            const fullName = `${nom} ${prenom}`.toUpperCase();
-            const initials = `${nom.charAt(0)}${prenom.charAt(0)}`.toUpperCase();
+            const fullName = (nom + ' ' + prenom).toUpperCase();
+            const initials = (nom[0] + prenom[0]).toUpperCase();
 
-            document.getElementById('input-nom').value = "";
-            document.getElementById('input-prenom').value = "";
-            document.getElementById('input-rib').value = "";
+            showLoading(() => {
+                selectBeneficiaire(fullName, rib, initials, 'bg-attijariOrange');
+            });
+        }
 
-            selectBeneficiaire(fullName, rib, initials, 'bg-[#0096e6]');
+        function switchMesVirementsTab(tab) {
+            showLoading(() => {
+                const btnTraites = document.getElementById('btn-virements-traites');
+                const btnPlanif = document.getElementById('btn-virements-planif');
+                const btnPerm = document.getElementById('btn-virements-perm');
+
+                const contTraites = document.getElementById('content-virements-traites');
+                const contPlanif = document.getElementById('content-virements-planif');
+                const contPerm = document.getElementById('content-virements-perm');
+
+                btnTraites.className = 'flex-1 py-2 rounded-full text-xs font-bold text-gray-500 hover:text-gray-800 transition text-center truncate';
+                btnPlanif.className = 'flex-1 py-2 rounded-full text-xs font-bold text-gray-500 hover:text-gray-800 transition text-center truncate';
+                btnPerm.className = 'flex-1 py-2 rounded-full text-xs font-bold text-gray-500 hover:text-gray-800 transition text-center truncate';
+
+                contTraites.classList.add('hidden');
+                contPlanif.classList.add('hidden');
+                contPerm.classList.add('hidden');
+
+                if (tab === 'traites') {
+                    btnTraites.className = 'flex-1 py-2 rounded-full text-xs font-bold bg-appRed text-white shadow-sm transition text-center truncate';
+                    contTraites.classList.remove('hidden');
+                } else if (tab === 'planif') {
+                    btnPlanif.className = 'flex-1 py-2 rounded-full text-xs font-bold bg-appRed text-white shadow-sm transition text-center truncate';
+                    contPlanif.classList.remove('hidden');
+                } else if (tab === 'perm') {
+                    btnPerm.className = 'flex-1 py-2 rounded-full text-xs font-bold bg-appRed text-white shadow-sm transition text-center truncate';
+                    contPerm.classList.remove('hidden');
+                }
+            });
+        }
+
+        function ouvrirDetailVirementEnCours(beneficiaire, montant, date, statut, motif, rib) {
+            showLoading(() => {
+                document.getElementById('dv-montant').innerText = montant;
+                document.getElementById('dv-beneficiaire').innerText = beneficiaire;
+                document.getElementById('dv-beneficiaire-nom').innerText = beneficiaire;
+                document.getElementById('dv-rib').innerText = rib;
+                document.getElementById('dv-montant-bas').innerText = montant;
+                document.getElementById('dv-statut').innerText = statut;
+                document.getElementById('dv-date-initiation').innerText = date;
+                document.getElementById('dv-date-execution').innerText = date;
+                document.getElementById('dv-motif').innerText = motif;
+
+                switchAppView('detail-virement-cours');
+            });
+        }
+
+        function ouvrirDetailOperation(titre, montant, date, type, ribBeneficiaire = null) {
+            showLoading(() => {
+                document.getElementById('detail-titre').innerText = titre;
+                document.getElementById('detail-montant').innerText = montant;
+                document.getElementById('detail-montant-bas').innerText = montant;
+                document.getElementById('detail-date-valeur').innerText = date;
+                document.getElementById('detail-date-operation').innerText = date;
+
+                const ribContainer = document.getElementById('detail-rib-container');
+                const ribValeur = document.getElementById('detail-rib-valeur');
+                if (ribBeneficiaire) {
+                    ribValeur.innerText = ribBeneficiaire;
+                    ribContainer.classList.remove('hidden');
+                } else {
+                    ribContainer.classList.add('hidden');
+                }
+
+                document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+                document.querySelectorAll('.app-view').forEach(el => el.classList.remove('active'));
+
+                const viewDetail = document.getElementById('view-detail-operation');
+                viewDetail.classList.remove('hidden');
+                viewDetail.classList.add('active');
+            });
         }
     </script>
-
 </body>
 </html>
