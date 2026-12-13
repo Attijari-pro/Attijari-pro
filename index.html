@@ -375,7 +375,7 @@
 
             <div class="flex items-center space-x-2 mb-4 text-gray-800 font-bold text-base">
                 <span>Mon compte</span>
-                <svg id="toggle-eye-icon" onclick="toggleMaskSoldes()" class="w-5 h-5 text-gray-500 cursor-pointer hover:text-attijariOrange transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                <svg id="toggle-eye-icon" onclick="toggleMaskSoldes()" class="w-5 h-5 text-appRed cursor-pointer hover:text-attijariOrange transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
             </div>
 
             <!-- CONTENEUR SCROLLABLE HORIZONTAL -->
@@ -383,17 +383,23 @@
                 
                 <!-- Carte 1 : Compte Chèque Pro -->
                 <div onclick="switchTab('comptes')" class="min-w-[320px] sm:min-w-[350px] flex-1 bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden cursor-pointer hover:shadow-md transition snap-start">
-                    <div class="bg-gradient-to-r from-[#eb5545] to-[#d63333] p-5 text-white relative">
+                    <div class="bg-[#eb5545] p-5 text-white relative">
                         <div class="flex justify-between items-start">
                             <h3 class="text-xl font-bold">Compte chèque</h3>
-                            <button class="text-white"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"></path></svg></button>
+                            <button type="button" onclick="event.stopPropagation(); switchTab('comptes')" class="text-white"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"></path></svg></button>
                         </div>
-                        <p class="text-xs text-white/80 mt-2">Compte chèque</p>
+                        <p class="text-xs text-white/90 mt-2">Compte chèque</p>
                         <p class="text-sm font-mono font-medium tracking-wider mt-0.5">00713N300400592</p>
+                        <!-- Filigrane icône chèque à droite comme sur l'accueil -->
+                        <svg class="w-16 h-16 text-white/25 absolute right-4 bottom-2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <rect x="3" y="6" width="18" height="12" rx="2"></rect>
+                            <path stroke-linecap="round" d="M3 10h18M14 14h4"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 9.5l2.5-2.5"></path>
+                        </svg>
                     </div>
                     <div class="p-5 bg-white flex justify-end items-center">
                         <span class="solde-val text-2xl font-black text-gray-900 tracking-tight flex items-baseline">
-                            12,<span class="text-xs text-gray-600 font-bold ml-0.5 -translate-y-2 inline-block">55 dh</span>
+                            2 012,<span class="text-xs text-gray-600 font-bold ml-0.5 -translate-y-2 inline-block">55 DH</span>
                         </span>
                     </div>
                 </div>
@@ -440,74 +446,35 @@
             <!-- Dernières Opérations -->
             <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-4 sm:p-5 mb-6 mt-2">
                 <div class="flex justify-between items-center mb-4">
-                    <h3 class="text-base sm:text-lg font-extrabold text-gray-900">Dernières Opérations</h3>
+                    <h3 class="text-base sm:text-lg font-extrabold text-gray-900">Dernières opérations</h3>
                     <button onclick="switchTab('comptes')" class="text-[#eb5545] font-bold text-xs sm:text-sm hover:underline">Voir plus</button>
                 </div>
                 <div class="space-y-4">
                     
-                    <div onclick="ouvrirDetailOperation('Virement effectué par M. Memphis Doku', '+ 3 833,62 MAD', '17 oct. 2026', 'positive')" class="flex items-center justify-between pb-3 border-b border-gray-50 gap-2 cursor-pointer hover:bg-gray-50 p-2 rounded-xl transition">
+                    <div onclick="ouvrirDetailOperation('VIR.WEB RECU DE EDDAOURI', '+ 2 000,00 DH', '13 déc. 2026', 'positive')" class="flex items-center justify-between pb-3 border-b border-gray-50 gap-2 cursor-pointer hover:bg-gray-50 p-2 rounded-xl transition">
                         <div class="flex items-center space-x-3 min-w-0 flex-1">
                             <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 5L5 19M5 19h10M5 19V9"/></svg>
                             </div>
                             <div class="min-w-0 flex-1">
-                                <p class="font-bold text-gray-800 text-xs sm:text-sm truncate">Virement effectué par M. Memphis Doku</p>
-                                <p class="text-[11px] sm:text-xs text-gray-400 mt-0.5">17 oct. 2026</p>
+                                <p class="font-bold text-gray-800 text-xs sm:text-sm truncate">VIR.WEB RECU DE EDDAOURI</p>
+                                <p class="text-[11px] sm:text-xs text-gray-400 mt-0.5">13 déc. 2026</p>
                             </div>
                         </div>
-                        <span class="font-black text-[#2e7d32] text-xs sm:text-sm whitespace-nowrap shrink-0 pl-1">+ 3 833,62 MAD</span>
+                        <span class="font-black text-green-600 text-xs sm:text-sm whitespace-nowrap shrink-0 pl-1">+ 2 000,00 DH</span>
                     </div>
 
-                    <div onclick="ouvrirDetailOperation('SMMCPAN', '+ 3 888,29 MAD', '14 oct. 2026', 'positive')" class="flex items-center justify-between pb-3 border-b border-gray-50 gap-2 cursor-pointer hover:bg-gray-50 p-2 rounded-xl transition">
+                    <div onclick="ouvrirDetailOperation('GAB C.N.C.A 12/12/2026', '- 300,00 DH', '12/12/2026', 'neutral')" class="flex items-center justify-between gap-2 cursor-pointer hover:bg-gray-50 p-2 rounded-xl transition">
                         <div class="flex items-center space-x-3 min-w-0 flex-1">
-                            <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 5L5 19M5 19h10M5 19V9"/></svg>
+                            <div class="w-10 h-10 rounded-full bg-[#eb5545] flex items-center justify-center text-white shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 19L19 5M19 5v10M19 5H9"/></svg>
                             </div>
                             <div class="min-w-0 flex-1">
-                                <p class="font-bold text-gray-800 text-xs sm:text-sm truncate">SMMCPAN</p>
-                                <p class="text-[11px] sm:text-xs text-gray-400 mt-0.5">14 oct. 2026</p>
+                                <p class="font-bold text-gray-800 text-xs sm:text-sm truncate">GAB C.N.C.A 12/12/2026</p>
+                                <p class="text-[11px] sm:text-xs text-gray-400 mt-0.5">12 déc. 2026</p>
                             </div>
                         </div>
-                        <span class="font-black text-[#2e7d32] text-xs sm:text-sm whitespace-nowrap shrink-0 pl-1">+ 3 888,29 MAD</span>
-                    </div>
-
-                    <div onclick="ouvrirDetailOperation('Virement mensuel #3 reçu de DEVMEM S.A', '+ 16 484,10 MAD', '13 oct. 2026', 'positive')" class="flex items-center justify-between pb-3 border-b border-gray-50 gap-2 cursor-pointer hover:bg-gray-50 p-2 rounded-xl transition">
-                        <div class="flex items-center space-x-3 min-w-0 flex-1">
-                            <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 5L5 19M5 19h10M5 19V9"/></svg>
-                            </div>
-                            <div class="min-w-0 flex-1">
-                                <p class="font-bold text-gray-800 text-xs sm:text-sm truncate">Virement mensuel #3 reçu de DEVMEM S.A</p>
-                                <p class="text-[11px] sm:text-xs text-gray-400 mt-0.5">13 oct. 2026</p>
-                            </div>
-                        </div>
-                        <span class="font-black text-[#2e7d32] text-xs sm:text-sm whitespace-nowrap shrink-0 pl-1">+ 16 484,10 MAD</span>
-                    </div>
-
-                    <div onclick="ouvrirDetailOperation('Fiverr commission', '+ 13 206,80 MAD', '01 oct. 2026', 'positive')" class="flex items-center justify-between pb-3 border-b border-gray-50 gap-2 cursor-pointer hover:bg-gray-50 p-2 rounded-xl transition">
-                        <div class="flex items-center space-x-3 min-w-0 flex-1">
-                            <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 5L5 19M5 19h10M5 19V9"/></svg>
-                            </div>
-                            <div class="min-w-0 flex-1">
-                                <p class="font-bold text-gray-800 text-xs sm:text-sm truncate">Fiverr commission</p>
-                                <p class="text-[11px] sm:text-xs text-gray-400 mt-0.5">01 oct. 2026</p>
-                            </div>
-                        </div>
-                        <span class="font-black text-[#2e7d32] text-xs sm:text-sm whitespace-nowrap shrink-0 pl-1">+ 13 206,80 MAD</span>
-                    </div>
-
-                    <div onclick="ouvrirDetailOperation('Virement mensuel #3 reçu de DEVMEM S.A', '+ 16 071,45 MAD', '13 sep. 2026', 'positive')" class="flex items-center justify-between gap-2 cursor-pointer hover:bg-gray-50 p-2 rounded-xl transition">
-                        <div class="flex items-center space-x-3 min-w-0 flex-1">
-                            <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 5L5 19M5 19h10M5 19V9"/></svg>
-                            </div>
-                            <div class="min-w-0 flex-1">
-                                <p class="font-bold text-gray-800 text-xs sm:text-sm truncate">Virement mensuel #3 reçu de DEVMEM S.A</p>
-                                <p class="text-[11px] sm:text-xs text-gray-400 mt-0.5">13 sep. 2026</p>
-                            </div>
-                        </div>
-                        <span class="font-black text-[#2e7d32] text-xs sm:text-sm whitespace-nowrap shrink-0 pl-1">+ 16 071,45 MAD</span>
+                        <span class="font-black text-gray-900 text-xs sm:text-sm whitespace-nowrap shrink-0 pl-1">- 300,00 DH</span>
                     </div>
 
                 </div>
@@ -524,103 +491,6 @@
                     <div>
                         <a href="https://www.attijariwafabank.com/fr/espace-media/actualites/votre-voyage-letranger-en-toute-serenite-avec-attijariwafa-bank?amp" target="_blank" class="inline-block bg-white text-gray-900 text-xs font-bold px-4 py-2 rounded-full shadow hover:bg-gray-100 transition">Découvrir les offres →</a>
                     </div>
-                </div>
-            </div>
-
-            <!-- Bannière Simple Pay -->
-            <div class="relative rounded-3xl overflow-hidden shadow-md text-white mb-6">
-                <div class="absolute inset-0 bg-cover bg-center filter brightness-50" style="background-image: url('https://images.unsplash.com/photo-1556742049-0a67d553c2a5?auto=format&fit=crop&w=800&q=80')"></div>
-                <div class="relative p-6 z-10 flex flex-col justify-between h-48">
-                    <div>
-                        <div class="flex items-center space-x-1">
-                            <span class="text-xl font-bold tracking-tight">Simple.</span>
-                            <span class="bg-gray-900 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">Pay</span>
-                        </div>
-                        <p class="text-xs text-gray-200 mt-1 max-w-[250px]">Payez ou encaissez de l'argent en un clic</p>
-                    </div>
-                    <div>
-                        <button class="bg-white text-gray-900 text-xs font-bold px-4 py-2 rounded-full shadow hover:bg-gray-100 transition">Commencer →</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Spécialement pour vous -->
-            <div class="mb-6">
-                <h3 class="text-lg font-extrabold text-gray-900 mb-3">Spécialement pour vous</h3>
-                <div id="secure-banner" class="relative bg-[#e3fcee] border border-[#a3f0cb] rounded-3xl p-5 shadow-sm flex items-center justify-between">
-                    <div class="pr-8">
-                        <p class="text-sm font-bold text-gray-900 leading-snug">Facilitez vos transactions via Attijari Secure</p>
-                    </div>
-                    <div class="flex items-center space-x-3">
-                        <div class="w-12 h-12 text-[#22c55e] flex items-center justify-center shrink-0">
-                            <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
-                        </div>
-                        <button onclick="document.getElementById('secure-banner').style.display='none'" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Nouveautés -->
-            <div class="mb-6">
-                <h3 class="text-lg font-extrabold text-gray-900 mb-3">Nouveautés</h3>
-                <div class="flex overflow-x-auto space-x-4 pb-2 no-scrollbar">
-                    
-                    <div class="min-w-[200px] sm:min-w-[220px] h-[300px] rounded-3xl overflow-hidden shadow-md relative flex-shrink-0">
-                        <div class="absolute inset-0 bg-cover bg-center filter brightness-[0.85]" style="background-image: url('https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=600&q=80')"></div>
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-                        <div class="relative p-4 flex flex-col justify-end h-full text-white">
-                            <p class="text-[10px] font-bold tracking-wider text-orange-400 uppercase">Avec Cash Express</p>
-                            <h4 class="text-base font-black leading-tight mt-0.5">ENVOYEZ DE L'ARGENT DEPUIS ATTIJARI MOBILE</h4>
-                        </div>
-                    </div>
-
-                    <div class="min-w-[200px] sm:min-w-[220px] h-[300px] rounded-3xl overflow-hidden shadow-md relative flex-shrink-0">
-                        <div class="absolute inset-0 bg-cover bg-center filter brightness-[0.85]" style="background-image: url('https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?auto=format&fit=crop&w=600&q=80')"></div>
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-                        <div class="relative p-4 flex flex-col justify-end h-full text-white">
-                            <p class="text-[10px] font-bold tracking-wider text-yellow-400 uppercase">Dépôts & Retraits</p>
-                            <h4 class="text-base font-black leading-tight mt-0.5">ESPÈCES DÉSORMAIS POSSIBLES DANS PLUS DE 2 000 AGENCES WAFACASH</h4>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- Shop & Go -->
-            <div class="bg-white p-5 rounded-3xl shadow-sm border border-gray-100 mb-4 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
-                <div class="flex items-center space-x-4">
-                    <div class="w-16 h-16 rounded-2xl bg-gray-100 overflow-hidden shrink-0">
-                        <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=200&q=80" alt="Shop & Go" class="w-full h-full object-cover">
-                    </div>
-                    <div>
-                        <div class="flex items-center space-x-1">
-                            <span class="text-lg font-bold tracking-tight text-gray-900">Shop</span>
-                            <span class="text-lg font-bold text-attijariOrange">&</span>
-                            <span class="text-lg font-bold tracking-tight text-gray-900">Go</span>
-                        </div>
-                        <p class="text-xs text-gray-500 mt-0.5 leading-relaxed">Bénéficiez de remises et services privilégiés grâce à nos partenariats.</p>
-                    </div>
-                </div>
-                <div class="text-gray-400">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-                </div>
-            </div>
-
-            <!-- Découvrez nos produits et services -->
-            <div class="bg-white p-5 rounded-3xl shadow-sm border border-gray-100 mb-6 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
-                <div class="flex items-center space-x-4">
-                    <div class="w-16 h-16 rounded-2xl bg-gray-100 overflow-hidden shrink-0">
-                        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=200&q=80" alt="Produits et services" class="w-full h-full object-cover">
-                    </div>
-                    <div>
-                        <h4 class="text-base font-bold text-gray-900">Découvrez nos produits et services</h4>
-                        <p class="text-xs text-gray-500 mt-0.5 leading-relaxed">Nos services pour tous vos besoins réunis au même endroit, pour vous ...</p>
-                    </div>
-                </div>
-                <div class="text-gray-400">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                 </div>
             </div>
 
@@ -650,13 +520,39 @@
                 </div>
                 <div class="mt-4 text-left">
                     <span class="solde-val text-3xl font-black text-gray-900 tracking-tight flex items-baseline">
-                        12,<span class="text-sm text-gray-600 font-bold ml-0.5 -translate-y-2 inline-block">55 dh</span>
+                        2 012,<span class="text-sm text-gray-600 font-bold ml-0.5 -translate-y-2 inline-block">55 DH</span>
                     </span>
                 </div>
             </div>
 
             <div class="space-y-4">
                 <h3 class="text-base font-extrabold text-gray-800 px-1">Décembre 2026</h3>
+
+                <div onclick="ouvrirDetailOperation('VIR.WEB RECU DE EDDAOURI', '+ 2 000,00 DH', '13 déc. 2026', 'positive')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
+                    <div class="flex items-center space-x-3.5 min-w-0 flex-1">
+                        <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 5L5 19M5 19h10M5 19V9"/></svg>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h4 class="font-bold text-gray-900 text-sm truncate">VIR.WEB RECU DE EDDAOURI</h4>
+                            <p class="text-xs text-gray-400 mt-0.5">13 déc. 2026</p>
+                        </div>
+                    </div>
+                    <span class="font-black text-green-600 text-sm whitespace-nowrap shrink-0 pl-2">+ 2 000,00 DH</span>
+                </div>
+
+                <div onclick="ouvrirDetailOperation('GAB C.N.C.A 12/12/2026', '- 300,00 DH', '12/12/2026', 'neutral')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
+                    <div class="flex items-center space-x-3.5 min-w-0 flex-1">
+                        <div class="w-10 h-10 rounded-full bg-[#eb5545] flex items-center justify-center text-white shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 19L19 5M19 5v10M19 5H9"/></svg>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h4 class="font-bold text-gray-900 text-sm truncate">GAB C.N.C.A 12/12/2026</h4>
+                            <p class="text-xs text-gray-400 mt-0.5">12 déc. 2026</p>
+                        </div>
+                    </div>
+                    <span class="font-black text-gray-900 text-sm whitespace-nowrap shrink-0 pl-2">- 300,00 DH</span>
+                </div>
 
                 <div onclick="ouvrirDetailOperation('Paiements effectué chez boostnow', '- 48,36 DH', '09 déc. 2026', 'negative')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5 min-w-0 flex-1">
@@ -2221,7 +2117,7 @@
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                     </button>
                     <button class="text-appRed p-1 hover:bg-red-50 rounded-full transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                     </button>
                 </div>
             </div>
@@ -2351,91 +2247,114 @@
             </div>
             
             <div class="space-y-3">
-                <div onclick="selectionnerCompte('compte-cheque', 'Compte chèque', '000713N300400592', '12,55 dh')" class="border border-gray-200 rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
-                    <div class="flex items-center space-x-3.5">
-                        <div class="w-11 h-11 rounded-xl bg-appRed text-white flex items-center justify-center font-bold text-sm">C</div>
+                <div onclick="selectionnerCompte('compte-cheque', 'Compte chèque', '000713N300400592', '2 012,55 DH', 'C', 'bg-[#eb5545]')" class="p-4 border border-gray-100 rounded-2xl hover:border-appRed hover:bg-red-50/30 cursor-pointer flex items-center justify-between transition">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-xl bg-[#eb5545] text-white flex items-center justify-center font-bold">C</div>
                         <div>
                             <h4 class="font-bold text-gray-900 text-sm">Compte chèque</h4>
-                            <p class="text-xs text-gray-400 font-mono">000713N300400592</p>
+                            <p class="text-xs text-gray-500 font-mono mt-0.5">000713N300400592</p>
                         </div>
                     </div>
-                    <span class="text-xs font-bold text-gray-900 bg-gray-100 px-2.5 py-1 rounded-full">12,55 dh</span>
+                    <span class="font-extrabold text-sm text-gray-900">2 012,55 DH</span>
                 </div>
 
-                <div onclick="selectionnerCompte('compte-pro', 'Compte Professionnel', '5311401000460298', '211 133,93 MAD')" class="border-2 border-blue-500 bg-blue-50/40 rounded-2xl p-4 flex items-center justify-between cursor-pointer">
-                    <div class="flex items-center space-x-3.5">
-                        <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm">P</div>
+                <div onclick="selectionnerCompte('compte-pro', 'Compte Professionnel', 'Mastercard : 5311401000460298', '211 133,93 DH', 'P', 'bg-blue-600')" class="p-4 border border-gray-100 rounded-2xl hover:border-blue-500 hover:bg-blue-50/30 cursor-pointer flex items-center justify-between transition">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold">P</div>
                         <div>
                             <h4 class="font-bold text-gray-900 text-sm">Compte Professionnel</h4>
-                            <p class="text-xs text-gray-400 font-mono">5311401000460298</p>
+                            <p class="text-xs text-gray-500 font-mono mt-0.5">Mastercard : 5311401000460298</p>
                         </div>
                     </div>
-                    <span class="text-xs font-bold text-blue-700 bg-blue-100 px-2.5 py-1 rounded-full">211 133,93 MAD</span>
+                    <span class="font-extrabold text-sm text-blue-600">211 133,93 DH</span>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- BARRE DE NAVIGATION INFÉRIEURE (Bottom Nav) -->
-    <nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-30 shadow-[0_-4px_15px_rgba(0,0,0,0.05)]">
-        <div class="max-w-3xl mx-auto flex justify-around items-center h-16 px-2">
-            
-            <button onclick="switchTab('dashboard')" id="nav-dashboard" class="flex flex-col items-center justify-center w-16 h-full text-appRed">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
-                <span class="text-[11px] font-bold mt-1">Accueil</span>
-            </button>
+    <!-- BARRE DE NAVIGATION INFÉRIEURE FIXE (Design fidèle à la capture) -->
+    <nav id="bottom-navbar" class="fixed bottom-0 left-0 right-0 bg-white rounded-t-3xl border-t border-gray-100 shadow-[0_-6px_24px_rgba(0,0,0,0.06)] z-40 h-[72px] flex items-center justify-around px-2">
+        
+        <!-- 1. Accueil -->
+        <button id="nav-btn-dashboard" onclick="switchTab('dashboard')" class="flex flex-col items-center justify-center space-y-1 text-gray-400 hover:text-gray-700 transition flex-1 cursor-pointer pt-1">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/>
+            </svg>
+            <span class="text-[12px] font-medium tracking-tight">Accueil</span>
+        </button>
 
-            <button onclick="switchTab('comptes')" id="nav-comptes" class="flex flex-col items-center justify-center w-16 h-full text-gray-400 hover:text-gray-600">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
-                <span class="text-[11px] font-bold mt-1">Comptes</span>
-            </button>
+        <!-- 2. Comptes (actif par défaut en corail/rouge avec portefeuille rempli) -->
+        <button id="nav-btn-comptes" onclick="switchTab('comptes')" class="flex flex-col items-center justify-center space-y-1 text-[#eb5545] transition flex-1 cursor-pointer pt-1">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20 6H4c-1.1 0-2 .9-2 2v9c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-1 7h-3v-3h3v3zM4 4h14v1H4V4z"/>
+            </svg>
+            <span class="text-[12px] font-bold tracking-tight">Comptes</span>
+        </button>
 
-            <button onclick="switchTab('virements')" id="nav-virements" class="flex flex-col items-center justify-center w-16 h-full text-gray-400 hover:text-gray-600">
-                <div class="w-10 h-10 rounded-full bg-gray-900 text-white flex items-center justify-center shadow-md -mt-3 border-2 border-white">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                </div>
+        <!-- 3. Bouton central sombre surélevé (Virements) -->
+        <div class="relative flex items-center justify-center flex-1">
+            <button id="nav-btn-virements" onclick="switchTab('virements')" aria-label="Virements" class="w-16 h-16 -mt-8 rounded-full bg-[#131922] text-white flex items-center justify-center shadow-[0_8px_20px_rgba(19,25,34,0.28)] hover:bg-[#1e2734] active:scale-95 transition cursor-pointer border-[4px] border-white">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <rect x="8" y="3" width="8" height="18" rx="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9h4m0 0L5.2 7.2M7 9l-1.8 1.8M21 15h-4m0 0l1.8-1.8M17 15l1.8 1.8"/>
+                    <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/>
+                </svg>
             </button>
-
-            <button onclick="switchTab('cartes')" id="nav-cartes" class="flex flex-col items-center justify-center w-16 h-full text-gray-400 hover:text-gray-600">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
-                <span class="text-[11px] font-bold mt-1">Cartes</span>
-            </button>
-
-            <button onclick="toggleMobileMenu()" id="nav-menu" class="flex flex-col items-center justify-center w-16 h-full text-gray-400 hover:text-gray-600">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-                <span class="text-[11px] font-bold mt-1">Menu</span>
-            </button>
-
         </div>
+
+        <!-- 4. Cartes -->
+        <button id="nav-btn-cartes" onclick="switchTab('cartes')" class="flex flex-col items-center justify-center space-y-1 text-gray-400 hover:text-gray-700 transition flex-1 cursor-pointer pt-1">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="2.5" y="5.5" width="19" height="13" rx="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="2.5" y1="10" x2="21.5" y2="10" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="text-[12px] font-medium tracking-tight">Cartes</span>
+        </button>
+
+        <!-- 5. Menu -->
+        <button id="nav-btn-menu" onclick="toggleMobileMenu()" class="flex flex-col items-center justify-center space-y-1 text-gray-400 hover:text-gray-700 transition flex-1 cursor-pointer pt-1">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="4" y="4" width="6.5" height="6.5" rx="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="text-[12px] font-medium tracking-tight">Menu</span>
+        </button>
+
     </nav>
 
-    <!-- JAVASCRIPT -->
     <script>
-        function showLoading(callback, duration = 650) {
+        // --- GESTION DU POP-UP DE CHARGEMENT GLOBAL ---
+        function showLoading(callback, duration = 600) {
             const popup = document.getElementById('global-loading-popup');
+            if (!popup) {
+                if (callback) callback();
+                return;
+            }
             popup.classList.remove('hidden');
             popup.classList.add('flex');
+
             setTimeout(() => {
-                popup.classList.remove('flex');
                 popup.classList.add('hidden');
-                if (typeof callback === 'function') callback();
+                popup.classList.remove('flex');
+                if (callback) callback();
             }, duration);
         }
 
+        // --- GESTION DU MODAL PROMO ATTIJARI TRAVEL ---
         function afficherPromoTravel() {
             const modal = document.getElementById('modal-promo-travel');
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         }
 
         function fermerPromoTravel() {
             const modal = document.getElementById('modal-promo-travel');
-            if (modal) {
-                modal.classList.remove('flex');
-                modal.classList.add('hidden');
-            }
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
 
         function ouvrirOffreHotel() {
@@ -2443,114 +2362,131 @@
             window.open('https://www.attijariwafabank.com/fr/espace-media/actualites/votre-voyage-letranger-en-toute-serenite-avec-attijariwafa-bank?amp', '_blank');
         }
 
+        // --- GESTION DE LA PAGE DE CONNEXION & MOT DE PASSE ---
+        const pwdInput = document.getElementById('login-password');
+        const pwdLabel = document.getElementById('password-label');
+        const btnConnexion = document.getElementById('btn-connexion');
+
+        function updatePasswordUI() {
+            const hasVal = pwdInput.value.length > 0;
+            if (hasVal) {
+                pwdLabel.classList.remove('hidden');
+                pwdInput.classList.remove('py-3.5', 'border-gray-200');
+                pwdInput.classList.add('pt-5', 'pb-2', 'border-appRed', 'text-gray-900', 'font-bold');
+                
+                btnConnexion.classList.remove('bg-[#e5e7eb]', 'text-gray-400');
+                btnConnexion.classList.add('bg-[#eb5545]', 'text-white', 'hover:bg-red-600');
+            } else {
+                pwdLabel.classList.add('hidden');
+                pwdInput.classList.add('py-3.5', 'border-gray-200');
+                pwdInput.classList.remove('pt-5', 'pb-2', 'border-appRed', 'text-gray-900', 'font-bold');
+                
+                btnConnexion.classList.add('bg-[#e5e7eb]', 'text-gray-400');
+                btnConnexion.classList.remove('bg-[#eb5545]', 'text-white', 'hover:bg-red-600');
+            }
+        }
+
+        pwdInput.addEventListener('input', updatePasswordUI);
+        pwdInput.addEventListener('change', updatePasswordUI);
+
+        function togglePasswordVisibility() {
+            const eyeIcon = document.getElementById('eye-icon-login');
+            if (pwdInput.type === 'password') {
+                pwdInput.type = 'text';
+                eyeIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>`;
+            } else {
+                pwdInput.type = 'password';
+                eyeIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>`;
+            }
+        }
+
+        function tentativeConnexion() {
+            const val = pwdInput.value;
+            if (!val) {
+                alert("Veuillez saisir votre mot de passe.");
+                return;
+            }
+            if (val === "Saber123456") {
+                showLoading(() => {
+                    connexionSucces();
+                });
+            } else {
+                alert("Mot de passe incorrect.");
+            }
+        }
+
         function connexionSucces() {
             document.getElementById('login-screen').classList.add('hidden');
             afficherPromoTravel();
         }
 
-        const pwdInput = document.getElementById('login-password');
-        const pwdLabel = document.getElementById('password-label');
-        const btnConnexion = document.getElementById('btn-connexion');
-
-        function verifierChampsConnexion() {
-            const val = pwdInput.value.trim();
-
-            if (val.length > 0) {
-                pwdLabel.classList.remove('hidden');
-                pwdInput.classList.remove('pt-3.5', 'pb-3.5');
-                pwdInput.classList.add('pt-5', 'pb-2');
-            } else {
-                pwdLabel.classList.add('hidden');
-                pwdInput.classList.remove('pt-5', 'pb-2');
-                pwdInput.classList.add('pt-3.5', 'pb-3.5');
-            }
-
-            if (val.length > 0) {
-                btnConnexion.classList.remove('bg-[#e5e7eb]', 'text-gray-400');
-                btnConnexion.classList.add('bg-[#eb5545]', 'text-white', 'hover:bg-red-600');
-            } else {
-                btnConnexion.classList.remove('bg-[#eb5545]', 'text-white', 'hover:bg-red-600');
-                btnConnexion.classList.add('bg-[#e5e7eb]', 'text-gray-400');
-            }
-        }
-
-        pwdInput.addEventListener('input', verifierChampsConnexion);
-        pwdInput.addEventListener('change', verifierChampsConnexion);
-        pwdInput.addEventListener('keyup', verifierChampsConnexion);
-
-        function togglePasswordVisibility() {
-            const isPwd = pwdInput.type === 'password';
-            pwdInput.type = isPwd ? 'text' : 'password';
-            const eyeIcon = document.getElementById('eye-icon-login');
-            eyeIcon.style.opacity = isPwd ? '1' : '0.6';
-        }
-
-        function tentativeConnexion() {
-            const val = pwdInput.value;
-            if (val.length > 0) {
-                showLoading(() => { connexionSucces(); });
-            } else {
-                alert("Veuillez saisir votre mot de passe");
-            }
-        }
-
         function deconnecter() {
-            showLoading(() => {
-                pwdInput.value = '';
-                verifierChampsConnexion();
-                fermerPromoTravel();
-                document.getElementById('login-screen').classList.remove('hidden');
-                const sidebar = document.getElementById('sidebar');
-                sidebar.classList.add('-translate-x-full');
-                document.getElementById('sidebar-overlay').classList.add('hidden');
-            });
-        }
-
-        function toggleMobileMenu() {
+            pwdInput.value = '';
+            updatePasswordUI();
+            document.getElementById('login-screen').classList.remove('hidden');
             const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('sidebar-overlay');
-            const isHidden = sidebar.classList.contains('-translate-x-full');
-            if (isHidden) {
-                sidebar.classList.remove('-translate-x-full');
-                overlay.classList.remove('hidden');
-            } else {
-                sidebar.classList.add('-translate-x-full');
-                overlay.classList.add('hidden');
+            if (!sidebar.classList.contains('-translate-x-full')) {
+                toggleMobileMenu();
             }
         }
 
-        function togglePaiementsMenu() {
-            const submenu = document.getElementById('paiements-submenu');
-            const arrow = document.getElementById('paiements-arrow');
-            if (submenu.classList.contains('hidden')) {
-                submenu.classList.remove('hidden');
-                arrow.classList.remove('rotate-90');
-            } else {
-                submenu.classList.add('hidden');
-                arrow.classList.add('rotate-90');
-            }
+        // --- GESTION DE LA NAVIGATION GLOBALE ET DES ONGLETS ---
+        const navBtns = {
+            'dashboard': document.getElementById('nav-btn-dashboard'),
+            'comptes': document.getElementById('nav-btn-comptes'),
+            'virements': document.getElementById('nav-btn-virements'),
+            'cartes': document.getElementById('nav-btn-cartes'),
+            'menu': document.getElementById('nav-btn-menu')
+        };
+
+        const ACTIVE_ICONS = {
+            'dashboard': `<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5L12 3z"/></svg>`,
+            'comptes': `<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6H4c-1.1 0-2 .9-2 2v9c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-1 7h-3v-3h3v3zM4 4h14v1H4V4z"/></svg>`,
+            'cartes': `<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20 5.5H4a2 2 0 00-2 2V9h20V7.5a2 2 0 00-2-2zm2 5.5H2v5.5a2 2 0 002 2h16a2 2 0 002-2V11z"/></svg>`,
+            'menu': `<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg>`
+        };
+
+        const INACTIVE_ICONS = {
+            'dashboard': `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>`,
+            'comptes': `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6H4c-1.1 0-2 .9-2 2v9c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-1 7h-3v-3h3v3zM4 4h14v1H4V4z"/></svg>`,
+            'cartes': `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="2.5" y1="10" x2="21.5" y2="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+            'menu': `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+        };
+
+        function setActiveNavBtn(tabName) {
+            ['dashboard', 'comptes', 'cartes', 'menu'].forEach(key => {
+                const btn = navBtns[key];
+                if (!btn) return;
+                const svgSlot = btn.children[0];
+                const labelSlot = btn.children[1];
+                if (key === tabName) {
+                    btn.classList.remove('text-gray-400', 'hover:text-gray-700');
+                    btn.classList.add('text-[#eb5545]');
+                    if (svgSlot) svgSlot.outerHTML = ACTIVE_ICONS[key];
+                    if (labelSlot) {
+                        labelSlot.classList.remove('font-medium');
+                        labelSlot.classList.add('font-bold');
+                    }
+                } else {
+                    btn.classList.remove('text-[#eb5545]');
+                    btn.classList.add('text-gray-400', 'hover:text-gray-700');
+                    if (svgSlot) svgSlot.outerHTML = INACTIVE_ICONS[key];
+                    if (labelSlot) {
+                        labelSlot.classList.remove('font-bold');
+                        labelSlot.classList.add('font-medium');
+                    }
+                }
+            });
         }
 
         function switchTab(tabName) {
             showLoading(() => {
-                document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-                document.getElementById('tab-' + tabName).classList.add('active');
-                
-                document.querySelectorAll('nav[id="bottom-nav"] button').forEach(btn => {
-                    btn.classList.remove('text-appRed');
-                    btn.classList.add('text-gray-400');
-                });
-                const activeNav = document.getElementById('nav-' + tabName);
-                if (activeNav) {
-                    activeNav.classList.remove('text-gray-400');
-                    activeNav.classList.add('text-appRed');
-                }
-                
-                if(window.innerWidth < 768) {
-                    const sidebar = document.getElementById('sidebar');
-                    if(!sidebar.classList.contains('-translate-x-full')) {
-                        toggleMobileMenu();
-                    }
+                document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+                document.getElementById(`tab-${tabName}`).classList.add('active');
+                setActiveNavBtn(tabName);
+                const sidebar = document.getElementById('sidebar');
+                if (!sidebar.classList.contains('-translate-x-full')) {
+                    toggleMobileMenu();
                 }
             });
         }
@@ -2571,186 +2507,155 @@
             switchTab('detail-reclamation');
         }
 
-        function switchCartesTab(type) {
-            showLoading(() => {
-                const btnPhy = document.getElementById('btn-cartes-physiques');
-                const btnVir = document.getElementById('btn-cartes-virtuelles');
-                const contPhy = document.getElementById('container-cartes-physiques');
-                const contVir = document.getElementById('container-cartes-virtuelles');
-
-                if (type === 'physiques') {
-                    btnPhy.className = 'flex-1 py-2.5 rounded-full text-sm font-bold bg-appRed text-white shadow-sm transition';
-                    btnVir.className = 'flex-1 py-2.5 rounded-full text-sm font-bold text-gray-500 hover:text-gray-800 transition';
-                    contPhy.classList.remove('hidden');
-                    contVir.classList.add('hidden');
-                } else {
-                    btnVir.className = 'flex-1 py-2.5 rounded-full text-sm font-bold bg-appRed text-white shadow-sm transition';
-                    btnPhy.className = 'flex-1 py-2.5 rounded-full text-sm font-bold text-gray-500 hover:text-gray-800 transition';
-                    contVir.classList.remove('hidden');
-                    contPhy.classList.add('hidden');
-                }
-            });
-        }
-
-        function switchAppView(viewName) {
-            document.querySelectorAll('.app-view').forEach(el => el.classList.remove('active'));
-            document.getElementById('view-' + viewName).classList.add('active');
-        }
-
-        function switchAppViewWithLoading(viewName) {
-            showLoading(() => {
-                switchAppView(viewName);
-            });
-        }
-
-        function toggleNotificationsModal() {
-            const modal = document.getElementById('modal-notifications');
-            if(modal.classList.contains('hidden')) {
-                modal.classList.remove('hidden');
-                document.getElementById('notif-badge').classList.add('hidden');
-            } else {
-                modal.classList.add('hidden');
-            }
-        }
-
+        // --- MASQUER / AFFICHER LES SOLDES ---
         let soldesMasques = false;
-        let savedBalances = [];
+        const valeursOrigin = new Map();
+
         function toggleMaskSoldes() {
             soldesMasques = !soldesMasques;
-            const elements = document.querySelectorAll('.solde-val');
-            elements.forEach((el, idx) => {
+            const els = document.querySelectorAll('.solde-val');
+            els.forEach(el => {
+                if (!valeursOrigin.has(el)) {
+                    valeursOrigin.set(el, el.innerHTML);
+                }
                 if (soldesMasques) {
-                    savedBalances[idx] = el.innerHTML;
                     el.innerHTML = '••••••';
                 } else {
-                    if (savedBalances[idx]) {
-                        el.innerHTML = savedBalances[idx];
-                    }
+                    el.innerHTML = valeursOrigin.get(el);
+                }
+            });
+
+            const eyeIcons = ['toggle-eye-icon', 'toggle-eye-icon-cheque', 'toggle-eye-icon-pro'];
+            eyeIcons.forEach(id => {
+                const icon = document.getElementById(id);
+                if (!icon) return;
+                if (soldesMasques) {
+                    icon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>`;
+                } else {
+                    icon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>`;
                 }
             });
         }
 
-        let selectedEmetteur = {
-            id: 'compte-pro',
-            nom: 'Compte Professionnel',
-            rib: '5311401000460298',
-            solde: '211 133,93 MAD',
-            isPro: true
-        };
-        let selectedBeneficiaire = null;
-        let pinDigits = [];
+        // --- DÉTAIL D'UNE OPÉRATION ---
+        function ouvrirDetailOperation(titre, montant, date, type, rib = null) {
+            showLoading(() => {
+                document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+                document.getElementById('tab-comptes').classList.add('active');
+                document.querySelectorAll('#tab-comptes > div').forEach(d => d.style.display = 'none');
 
-        function toggleCompteModal() {
-            const modal = document.getElementById('modal-choix-compte');
-            if(modal.classList.contains('hidden')) {
-                modal.classList.remove('hidden');
+                const viewDetail = document.getElementById('view-detail-operation');
+                viewDetail.style.display = 'flex';
+                viewDetail.classList.add('active');
+
+                const elMontant = document.getElementById('detail-montant');
+                const elMontantBas = document.getElementById('detail-montant-bas');
+                elMontant.innerText = montant;
+                elMontantBas.innerText = montant;
+
+                elMontant.className = 'text-3xl font-black tracking-tight';
+                if (type === 'positive') {
+                    elMontant.classList.add('text-green-600');
+                } else if (type === 'negative') {
+                    elMontant.classList.add('text-red-600');
+                } else {
+                    elMontant.classList.add('text-gray-900');
+                }
+
+                document.getElementById('detail-titre').innerText = titre;
+                document.getElementById('detail-date-valeur').innerText = date;
+                document.getElementById('detail-date-operation').innerText = date;
+
+                const ribContainer = document.getElementById('detail-rib-container');
+                if (rib) {
+                    document.getElementById('detail-rib-valeur').innerText = rib;
+                    ribContainer.classList.remove('hidden');
+                } else {
+                    ribContainer.classList.add('hidden');
+                }
+            });
+        }
+
+        // --- DÉTAIL D'UN VIREMENT EN COURS ---
+        function ouvrirDetailVirementEnCours(beneficiaire, montant, dateInit, statut, motif, rib) {
+            showLoading(() => {
+                document.getElementById('dv-montant').innerText = montant;
+                document.getElementById('dv-montant-bas').innerText = montant;
+                document.getElementById('dv-beneficiaire').innerText = beneficiaire;
+                document.getElementById('dv-beneficiaire-nom').innerText = beneficiaire;
+                document.getElementById('dv-rib').innerText = rib;
+                document.getElementById('dv-statut').innerText = statut;
+                document.getElementById('dv-date-initiation').innerText = dateInit;
+                document.getElementById('dv-date-execution').innerText = dateInit;
+                document.getElementById('dv-motif').innerText = motif;
+
+                switchAppView('detail-virement-cours');
+            });
+        }
+
+        // --- GESTION DES ONGLETS DE "MES VIREMENTS" ---
+        function switchMesVirementsTab(tab) {
+            const btnTraites = document.getElementById('btn-virements-traites');
+            const btnPlanif = document.getElementById('btn-virements-planif');
+            const btnPerm = document.getElementById('btn-virements-perm');
+
+            const cntTraites = document.getElementById('content-virements-traites');
+            const cntPlanif = document.getElementById('content-virements-planif');
+            const cntPerm = document.getElementById('content-virements-perm');
+
+            [btnTraites, btnPlanif, btnPerm].forEach(b => {
+                b.className = 'flex-1 py-2 rounded-full text-xs font-bold text-gray-500 hover:text-gray-800 transition text-center truncate';
+            });
+            [cntTraites, cntPlanif, cntPerm].forEach(c => c.classList.add('hidden'));
+
+            if (tab === 'traites') {
+                btnTraites.className = 'flex-1 py-2 rounded-full text-xs font-bold bg-appRed text-white shadow-sm transition text-center truncate';
+                cntTraites.classList.remove('hidden');
+            } else if (tab === 'planif') {
+                btnPlanif.className = 'flex-1 py-2 rounded-full text-xs font-bold bg-appRed text-white shadow-sm transition text-center truncate';
+                cntPlanif.classList.remove('hidden');
+            } else if (tab === 'perm') {
+                btnPerm.className = 'flex-1 py-2 rounded-full text-xs font-bold bg-appRed text-white shadow-sm transition text-center truncate';
+                cntPerm.classList.remove('hidden');
+            }
+        }
+
+        // --- GESTION DES ONGLETS DE "MES CARTES" ---
+        function switchCartesTab(tab) {
+            const btnPhys = document.getElementById('btn-cartes-physiques');
+            const btnVirt = document.getElementById('btn-cartes-virtuelles');
+            const cntPhys = document.getElementById('container-cartes-physiques');
+            const cntVirt = document.getElementById('container-cartes-virtuelles');
+
+            if (tab === 'physiques') {
+                btnPhys.className = 'flex-1 py-2.5 rounded-full text-sm font-bold bg-appRed text-white shadow-sm transition';
+                btnVirt.className = 'flex-1 py-2.5 rounded-full text-sm font-bold text-gray-500 hover:text-gray-800 transition';
+                cntPhys.classList.remove('hidden');
+                cntVirt.classList.add('hidden');
             } else {
-                modal.classList.add('hidden');
+                btnVirt.className = 'flex-1 py-2.5 rounded-full text-sm font-bold bg-appRed text-white shadow-sm transition';
+                btnPhys.className = 'flex-1 py-2.5 rounded-full text-sm font-bold text-gray-500 hover:text-gray-800 transition';
+                cntVirt.classList.remove('hidden');
+                cntPhys.classList.add('hidden');
             }
         }
 
-        function selectionnerCompte(id, nom, rib, solde) {
-            selectedEmetteur = {
-                id: id,
-                nom: nom,
-                rib: rib,
-                solde: solde,
-                isPro: (id === 'compte-pro')
-            };
-
-            document.getElementById('emetteur-title').innerText = nom;
-            document.getElementById('emetteur-rib').innerText = rib;
-            document.getElementById('emetteur-solde').innerText = solde;
-
-            const iconBg = document.getElementById('emetteur-icon-bg');
-            if (selectedEmetteur.isPro) {
-                iconBg.className = 'w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0';
-                iconBg.innerText = 'P';
-                document.getElementById('dgi-warning-banner').classList.remove('hidden');
-            } else {
-                iconBg.className = 'w-11 h-11 rounded-xl bg-appRed text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0';
-                iconBg.innerText = 'C';
-                document.getElementById('dgi-warning-banner').classList.add('hidden');
-            }
-
-            toggleCompteModal();
-            updateContinuerButton();
-        }
-
-        function selectBeneficiaire(nom, rib, initials, bgColor) {
-            selectedBeneficiaire = { nom, rib, initials, bgColor };
-            const container = document.getElementById('virement-beneficiaire-container');
-            container.innerHTML = `
-                <div onclick="switchAppViewWithLoading('beneficiaires')" class="bg-white border border-gray-100 shadow-[0_2px_12px_rgba(0,0,0,0.06)] rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-10 h-10 rounded-full ${bgColor} text-white flex items-center justify-center font-bold text-sm shrink-0">${initials}</div>
-                        <div>
-                            <h4 class="font-bold text-gray-900 text-sm">${nom}</h4>
-                            <p class="text-[11px] font-mono text-gray-400 mt-0.5">${rib}</p>
-                        </div>
-                    </div>
-                    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
-                </div>
-            `;
-            switchAppViewWithLoading('etape1-virement');
-            updateContinuerButton();
-        }
-
-        function updateContinuerButton() {
-            const btn = document.getElementById('btn-continuer');
-            if (selectedBeneficiaire && !selectedEmetteur.isPro) {
-                btn.classList.remove('bg-gray-200', 'text-gray-400', 'cursor-not-allowed');
-                btn.classList.add('bg-[#eb5545]', 'text-white', 'hover:bg-red-600', 'cursor-pointer', 'shadow-md');
-            } else {
-                btn.classList.remove('bg-[#eb5545]', 'text-white', 'hover:bg-red-600', 'cursor-pointer', 'shadow-md');
-                btn.classList.add('bg-gray-200', 'text-gray-400', 'cursor-not-allowed');
+        // --- GESTION DU CODE PIN ATTIJARI SECURE ---
+        let currentPin = [];
+        function appendPin(num) {
+            if (currentPin.length < 6) {
+                currentPin.push(num);
+                updatePinBoxes();
             }
         }
-
-        function verifierEtContinuer() {
-            if (!selectedBeneficiaire) return;
-            if (selectedEmetteur.isPro) {
-                alert("Les virements depuis le Compte Professionnel sont suspendus en attendant la confirmation de la DGI.");
-                return;
-            }
-            switchAppViewWithLoading('etape2-virement');
-        }
-
-        function preparerEtape4() {
-            const montantVal = document.getElementById('input-montant').value || '1,00';
-            const dateExec = document.getElementById('input-date-execution').value || '14/10/2026';
-
-            document.getElementById('conf-montant').innerText = montantVal + ' DH';
-            document.getElementById('conf-rib-emetteur').innerText = selectedEmetteur.rib;
-            document.getElementById('conf-beneficiaire').innerText = selectedBeneficiaire ? selectedBeneficiaire.nom : 'WAHBI AMMAR';
-            document.getElementById('conf-date-initiation').innerText = '15/10/2026';
-            document.getElementById('conf-date-execution').innerText = dateExec;
-        }
-
-        function validerVirementFinal() {
-            pinDigits = [];
-            renderPinBoxes();
-            switchAppViewWithLoading('attijari-secure');
-        }
-
-        function appendPin(digit) {
-            if (pinDigits.length < 6) {
-                pinDigits.push(digit);
-                renderPinBoxes();
-            }
-        }
-
         function deletePin() {
-            if (pinDigits.length > 0) {
-                pinDigits.pop();
-                renderPinBoxes();
-            }
+            currentPin.pop();
+            updatePinBoxes();
         }
-
-        function renderPinBoxes() {
+        function updatePinBoxes() {
             for (let i = 0; i < 6; i++) {
-                const box = document.getElementById('pin-' + i);
-                if (i < pinDigits.length) {
+                const box = document.getElementById(`pin-${i}`);
+                if (i < currentPin.length) {
                     box.innerText = '•';
                     box.classList.add('border-appRed', 'text-appRed');
                 } else {
@@ -2759,110 +2664,203 @@
                 }
             }
         }
-
         function confirmerCodePin() {
-            if (pinDigits.length < 6) {
-                alert("Veuillez saisir votre code PIN à 6 chiffres");
+            if (currentPin.length !== 6) {
+                alert("Veuillez saisir votre code PIN à 6 chiffres.");
                 return;
             }
-            const montantVal = document.getElementById('input-montant').value || '1,00';
-            const nomBenef = selectedBeneficiaire ? selectedBeneficiaire.nom : 'WAHBI AMMAR';
+            const montant = document.getElementById('input-montant').value || "1,00";
+            const benNom = currentBeneficiaire ? currentBeneficiaire.nom : "WAHBI AMMAR";
 
-            document.getElementById('recu-montant').innerText = montantVal + ' DH';
-            document.getElementById('recu-message').innerText = 'Votre virement à ' + nomBenef + ' a été pris en charge.';
+            document.getElementById('recu-montant').innerText = `${montant} DH`;
+            document.getElementById('recu-message').innerText = `Votre virement à ${benNom} a été pris en charge.`;
 
+            currentPin = [];
+            updatePinBoxes();
             switchAppViewWithLoading('recu-succes');
+        }
+
+        // --- PRÉPARATION DE L'ÉTAPE 4 ---
+        function preparerEtape4() {
+            const montant = document.getElementById('input-montant').value || "1,00";
+            const dateExec = document.getElementById('input-date-execution').value || "14/10/2026";
+            const ribEmetteur = currentCompte.rib;
+            const benNom = currentBeneficiaire ? currentBeneficiaire.nom : "WAHBI AMMAR";
+
+            document.getElementById('conf-montant').innerText = `${montant} DH`;
+            document.getElementById('conf-rib-emetteur').innerText = ribEmetteur;
+            document.getElementById('conf-beneficiaire').innerText = benNom;
+            document.getElementById('conf-date-initiation').innerText = "15/10/2026";
+            document.getElementById('conf-date-execution').innerText = dateExec;
+        }
+
+        function validerVirementFinal() {
+            currentPin = [];
+            updatePinBoxes();
+            switchAppViewWithLoading('attijari-secure');
+        }
+
+        // --- GESTION DES VUES INTERNES ---
+        function switchAppView(viewName) {
+            document.querySelectorAll('.app-view').forEach(v => {
+                v.classList.remove('active');
+                v.style.display = 'none';
+            });
+            const target = document.getElementById(`view-${viewName}`);
+            target.classList.add('active');
+            target.style.display = 'flex';
+        }
+
+        function switchAppViewWithLoading(viewName) {
+            showLoading(() => {
+                switchAppView(viewName);
+            });
+        }
+
+        // --- GESTION DU MENU MOBILE ---
+        function toggleMobileMenu() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            const isClosed = sidebar.classList.contains('-translate-x-full');
+            if (isClosed) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function togglePaiementsMenu() {
+            const submenu = document.getElementById('paiements-submenu');
+            const arrow = document.getElementById('paiements-arrow');
+            submenu.classList.toggle('hidden');
+            arrow.classList.toggle('rotate-180');
+        }
+
+        function toggleNotificationsModal() {
+            const modal = document.getElementById('modal-notifications');
+            modal.classList.toggle('hidden');
+            document.getElementById('notif-badge').classList.add('hidden');
+        }
+
+        // --- SÉLECTION COMPTE ÉMETTEUR ---
+        let currentCompte = {
+            id: 'compte-pro',
+            nom: 'Compte Professionnel',
+            rib: 'Mastercard : 5311401000460298',
+            solde: '211 133,93 DH',
+            soldeNum: 211133.93,
+            initiale: 'P',
+            colorClass: 'bg-blue-600',
+            textColorClass: 'text-blue-600'
+        };
+
+        function toggleCompteModal() {
+            document.getElementById('modal-choix-compte').classList.toggle('hidden');
+        }
+
+        function selectionnerCompte(id, nom, rib, solde, initiale, colorClass) {
+            currentCompte = { id, nom, rib, solde, initiale, colorClass };
+            document.getElementById('emetteur-title').innerText = nom;
+            document.getElementById('emetteur-rib').innerText = rib;
+            document.getElementById('emetteur-solde').innerText = solde;
+
+            const iconBg = document.getElementById('emetteur-icon-bg');
+            iconBg.className = `w-11 h-11 rounded-xl ${colorClass} text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0`;
+            iconBg.innerText = initiale;
+
+            const dgiBanner = document.getElementById('dgi-warning-banner');
+            if (id === 'compte-pro') {
+                dgiBanner.classList.remove('hidden');
+            } else {
+                dgiBanner.classList.add('hidden');
+            }
+
+            toggleCompteModal();
+            updateBoutonContinuer();
+        }
+
+        // --- SÉLECTION BÉNÉFICIAIRE ---
+        let currentBeneficiaire = null;
+
+        function selectBeneficiaire(nom, rib, initiale, colorClass) {
+            currentBeneficiaire = { nom, rib, initiale, colorClass };
+            const container = document.getElementById('virement-beneficiaire-container');
+            container.innerHTML = `
+                <div onclick="switchAppViewWithLoading('beneficiaires')" class="bg-white border border-gray-100 shadow-[0_2px_12px_rgba(0,0,0,0.06)] rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
+                    <div class="flex items-center space-x-3.5">
+                        <div class="w-11 h-11 rounded-full ${colorClass} text-white flex items-center justify-center font-bold text-base shadow-sm shrink-0">${initiale}</div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 text-sm">${nom}</h4>
+                            <p class="text-xs text-gray-400 font-mono mt-0.5">${rib}</p>
+                        </div>
+                    </div>
+                    <div class="text-appRed">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+                    </div>
+                </div>
+            `;
+            updateBoutonContinuer();
+            switchAppViewWithLoading('etape1-virement');
+        }
+
+        function updateBoutonContinuer() {
+            const btn = document.getElementById('btn-continuer');
+            if (currentBeneficiaire) {
+                btn.className = 'w-full bg-[#eb5545] text-white font-extrabold py-4 rounded-2xl text-[15px] shadow-md hover:bg-red-600 transition cursor-pointer';
+            } else {
+                btn.className = 'w-full bg-gray-200 text-gray-400 font-extrabold py-4 rounded-2xl text-[15px] cursor-not-allowed transition';
+            }
+        }
+
+        function verifierEtContinuer() {
+            if (!currentBeneficiaire) return;
+
+            if (currentCompte.id === 'compte-pro') {
+                alert("Virement impossible : Les virements depuis le Compte Professionnel sont suspendus en attendant la confirmation de la DGI.");
+                return;
+            }
+
+            switchAppViewWithLoading('etape2-virement');
         }
 
         function enregistrerNouveauBeneficiaire() {
             const nom = document.getElementById('input-nom').value.trim();
             const prenom = document.getElementById('input-prenom').value.trim();
             const rib = document.getElementById('input-rib').value.trim();
-
-            if (!nom || !prenom || !rib) {
-                alert("Veuillez remplir le nom, le prénom et le RIB du bénéficiaire.");
+            if (!nom || !rib) {
+                alert("Veuillez renseigner le nom et le RIB.");
                 return;
             }
+            const fullName = `${prenom ? prenom + ' ' : ''}${nom}`.toUpperCase();
+            const initials = (prenom ? prenom[0] : '') + nom[0];
 
-            const fullName = (nom + ' ' + prenom).toUpperCase();
-            const initials = (nom[0] + prenom[0]).toUpperCase();
-
-            showLoading(() => {
-                selectBeneficiaire(fullName, rib, initials, 'bg-attijariOrange');
-            });
-        }
-
-        function switchMesVirementsTab(tab) {
-            showLoading(() => {
-                const btnTraites = document.getElementById('btn-virements-traites');
-                const btnPlanif = document.getElementById('btn-virements-planif');
-                const btnPerm = document.getElementById('btn-virements-perm');
-
-                const contTraites = document.getElementById('content-virements-traites');
-                const contPlanif = document.getElementById('content-virements-planif');
-                const contPerm = document.getElementById('content-virements-perm');
-
-                btnTraites.className = 'flex-1 py-2 rounded-full text-xs font-bold text-gray-500 hover:text-gray-800 transition text-center truncate';
-                btnPlanif.className = 'flex-1 py-2 rounded-full text-xs font-bold text-gray-500 hover:text-gray-800 transition text-center truncate';
-                btnPerm.className = 'flex-1 py-2 rounded-full text-xs font-bold text-gray-500 hover:text-gray-800 transition text-center truncate';
-
-                contTraites.classList.add('hidden');
-                contPlanif.classList.add('hidden');
-                contPerm.classList.add('hidden');
-
-                if (tab === 'traites') {
-                    btnTraites.className = 'flex-1 py-2 rounded-full text-xs font-bold bg-appRed text-white shadow-sm transition text-center truncate';
-                    contTraites.classList.remove('hidden');
-                } else if (tab === 'planif') {
-                    btnPlanif.className = 'flex-1 py-2 rounded-full text-xs font-bold bg-appRed text-white shadow-sm transition text-center truncate';
-                    contPlanif.classList.remove('hidden');
-                } else if (tab === 'perm') {
-                    btnPerm.className = 'flex-1 py-2 rounded-full text-xs font-bold bg-appRed text-white shadow-sm transition text-center truncate';
-                    contPerm.classList.remove('hidden');
-                }
-            });
-        }
-
-        function ouvrirDetailVirementEnCours(beneficiaire, montant, date, statut, motif, rib) {
-            showLoading(() => {
-                document.getElementById('dv-montant').innerText = montant;
-                document.getElementById('dv-beneficiaire').innerText = beneficiaire;
-                document.getElementById('dv-beneficiaire-nom').innerText = beneficiaire;
-                document.getElementById('dv-rib').innerText = rib;
-                document.getElementById('dv-montant-bas').innerText = montant;
-                document.getElementById('dv-statut').innerText = statut;
-                document.getElementById('dv-date-initiation').innerText = date;
-                document.getElementById('dv-date-execution').innerText = date;
-                document.getElementById('dv-motif').innerText = motif;
-
-                switchAppView('detail-virement-cours');
-            });
-        }
-
-        function ouvrirDetailOperation(titre, montant, date, type, ribBeneficiaire = null) {
-            showLoading(() => {
-                document.getElementById('detail-titre').innerText = titre;
-                document.getElementById('detail-montant').innerText = montant;
-                document.getElementById('detail-montant-bas').innerText = montant;
-                document.getElementById('detail-date-valeur').innerText = date;
-                document.getElementById('detail-date-operation').innerText = date;
-
-                const ribContainer = document.getElementById('detail-rib-container');
-                const ribValeur = document.getElementById('detail-rib-valeur');
-                if (ribBeneficiaire) {
-                    ribValeur.innerText = ribBeneficiaire;
-                    ribContainer.classList.remove('hidden');
-                } else {
-                    ribContainer.classList.add('hidden');
-                }
-
-                document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-                document.querySelectorAll('.app-view').forEach(el => el.classList.remove('active'));
-
-                const viewDetail = document.getElementById('view-detail-operation');
-                viewDetail.classList.remove('hidden');
-                viewDetail.classList.add('active');
-            });
+            const listeContainer = document.querySelector('#view-beneficiaires .divide-y');
+            const nouvelleLigne = document.createElement('div');
+            nouvelleLigne.className = "py-4 flex items-start justify-between cursor-pointer hover:bg-gray-50 rounded-xl px-2 transition";
+            nouvelleLigne.onclick = () => selectBeneficiaire(fullName, rib, initials, 'bg-[#eb5545]');
+            nouvelleLigne.innerHTML = `
+                <div class="flex items-start space-x-3.5">
+                    <div class="relative shrink-0">
+                        <div class="w-12 h-12 rounded-full bg-[#eb5545] text-white flex items-center justify-center font-bold text-lg">${initials}</div>
+                        <div class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-white flex items-center justify-center shadow">
+                            <svg class="w-3.5 h-3.5 text-[#eb5545]" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-900 text-base">${fullName}</h4>
+                        <p class="text-xs text-gray-400 mt-0.5">RIB: <span class="font-mono text-gray-700">${rib}</span></p>
+                        <p class="text-xs text-gray-400 mt-0.5">Date d'ajout: Aujourd'hui</p>
+                    </div>
+                </div>
+                <button class="text-appRed font-bold text-xl px-1">⋮</button>
+            `;
+            listeContainer.prepend(nouvelleLigne);
+            document.getElementById('input-nom').value = '';
+            document.getElementById('input-prenom').value = '';
+            document.getElementById('input-rib').value = '';
+            switchAppViewWithLoading('beneficiaires');
         }
     </script>
 </body>
