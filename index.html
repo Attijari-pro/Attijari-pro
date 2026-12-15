@@ -443,7 +443,7 @@
 
             </div>
 
-            <!-- Dernières Opérations -->
+            <!-- Dernières Opérations (PAIEMENT CHEZ HOSTINGER en haut et montant en noir) -->
             <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-4 sm:p-5 mb-6 mt-2">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-base sm:text-lg font-extrabold text-gray-900">Dernières opérations</h3>
@@ -451,7 +451,20 @@
                 </div>
                 <div class="space-y-4">
                     
-                    <div onclick="ouvrirDetailOperation('VIR. WEB RECU ABALLAGH', '+ 4 153,00 DH', '13 déc. 2026', 'positive')" class="flex items-center justify-between pb-3 border-b border-gray-50 gap-2 cursor-pointer hover:bg-gray-50 p-2 rounded-xl transition">
+                    <div onclick="ouvrirDetailOperation('PAIEMENT CHEZ HOSTINGER', '- 6 157,61 DH', '13 déc. 2026', 'neutral')" class="flex items-center justify-between pb-3 border-b border-gray-50 gap-2 cursor-pointer hover:bg-gray-50 p-2 rounded-xl transition">
+                        <div class="flex items-center space-x-3 min-w-0 flex-1">
+                            <div class="w-10 h-10 rounded-full bg-[#eb5545] flex items-center justify-center text-white shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 19L19 5M19 5v10M19 5H9"/></svg>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="font-bold text-gray-800 text-xs sm:text-sm truncate">PAIEMENT CHEZ HOSTINGER</p>
+                                <p class="text-[11px] sm:text-xs text-gray-400 mt-0.5">13 déc. 2026</p>
+                            </div>
+                        </div>
+                        <span class="font-black text-gray-900 text-xs sm:text-sm whitespace-nowrap shrink-0 pl-1">- 6 157,61 DH</span>
+                    </div>
+
+                    <div onclick="ouvrirDetailOperation('VIR. WEB RECU ABALLAGH', '+ 4 153,00 DH', '13 déc. 2026', 'positive')" class="flex items-center justify-between gap-2 cursor-pointer hover:bg-gray-50 p-2 rounded-xl transition">
                         <div class="flex items-center space-x-3 min-w-0 flex-1">
                             <div class="w-10 h-10 rounded-full bg-[#52c48d] flex items-center justify-center text-white shrink-0">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 5L5 19M5 19h10M5 19V9"/></svg>
@@ -462,19 +475,6 @@
                             </div>
                         </div>
                         <span class="font-black text-green-600 text-xs sm:text-sm whitespace-nowrap shrink-0 pl-1">+ 4 153,00 DH</span>
-                    </div>
-
-                    <div onclick="ouvrirDetailOperation('PAIEMENT CHEZ HOSTINGER', '- 6 157,61 DH', '13 déc. 2026', 'negative')" class="flex items-center justify-between gap-2 cursor-pointer hover:bg-gray-50 p-2 rounded-xl transition">
-                        <div class="flex items-center space-x-3 min-w-0 flex-1">
-                            <div class="w-10 h-10 rounded-full bg-[#eb5545] flex items-center justify-center text-white shrink-0">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 19L19 5M19 5v10M19 5H9"/></svg>
-                            </div>
-                            <div class="min-w-0 flex-1">
-                                <p class="font-bold text-gray-800 text-xs sm:text-sm truncate">PAIEMENT CHEZ HOSTINGER</p>
-                                <p class="text-[11px] sm:text-xs text-gray-400 mt-0.5">13 déc. 2026</p>
-                            </div>
-                        </div>
-                        <span class="font-black text-red-600 text-xs sm:text-sm whitespace-nowrap shrink-0 pl-1">- 6 157,61 DH</span>
                     </div>
 
                 </div>
@@ -527,6 +527,20 @@
 
             <div class="space-y-4">
                 <h3 class="text-base font-extrabold text-gray-800 px-1">Décembre 2026</h3>
+
+                <!-- PAIEMENT CHEZ HOSTINGER placé en haut et montant en noir -->
+                <div onclick="ouvrirDetailOperation('PAIEMENT CHEZ HOSTINGER', '- 6 157,61 DH', '13 déc. 2026', 'neutral')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
+                    <div class="flex items-center space-x-3.5 min-w-0 flex-1">
+                        <div class="w-10 h-10 rounded-full bg-[#eb5545] flex items-center justify-center text-white shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 19L19 5M19 5v10M19 5H9"/></svg>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h4 class="font-bold text-gray-900 text-sm truncate">PAIEMENT CHEZ HOSTINGER</h4>
+                            <p class="text-xs text-gray-400 mt-0.5">13 déc. 2026</p>
+                        </div>
+                    </div>
+                    <span class="font-black text-gray-900 text-sm whitespace-nowrap shrink-0 pl-2">- 6 157,61 DH</span>
+                </div>
 
                 <div onclick="ouvrirDetailOperation('VIR.WEB RECU DE EDDAOURI', '+ 2 000,00 DH', '13 déc. 2026', 'positive')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
                     <div class="flex items-center space-x-3.5 min-w-0 flex-1">
@@ -1925,7 +1939,7 @@
                         <span class="font-bold text-[#1f1d36] text-[15px]">Trouver une Agence</span>
                     </div>
                     <svg class="w-5 h-5 text-appRed shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
                     </svg>
                 </div>
 
@@ -2367,95 +2381,100 @@
         const pwdLabel = document.getElementById('password-label');
         const btnConnexion = document.getElementById('btn-connexion');
 
-        function updatePasswordUI() {
-            const hasVal = pwdInput.value.length > 0;
-            if (hasVal) {
+        pwdInput.addEventListener('input', function() {
+            const val = this.value;
+            if (val.length > 0) {
                 pwdLabel.classList.remove('hidden');
-                pwdInput.classList.remove('py-3.5', 'border-gray-200');
-                pwdInput.classList.add('pt-5', 'pb-2', 'border-appRed', 'text-gray-900', 'font-bold');
+                this.classList.remove('py-3.5', 'border-gray-200');
+                this.classList.add('pt-5', 'pb-2', 'border-[#0096e6]', 'border-2');
                 
                 btnConnexion.classList.remove('bg-[#e5e7eb]', 'text-gray-400');
-                btnConnexion.classList.add('bg-[#eb5545]', 'text-white', 'hover:bg-red-600');
+                btnConnexion.classList.add('bg-[#eb5545]', 'text-white', 'hover:bg-red-600', 'shadow-md');
             } else {
                 pwdLabel.classList.add('hidden');
-                pwdInput.classList.add('py-3.5', 'border-gray-200');
-                pwdInput.classList.remove('pt-5', 'pb-2', 'border-appRed', 'text-gray-900', 'font-bold');
+                this.classList.add('py-3.5', 'border-gray-200');
+                this.classList.remove('pt-5', 'pb-2', 'border-[#0096e6]', 'border-2');
                 
                 btnConnexion.classList.add('bg-[#e5e7eb]', 'text-gray-400');
-                btnConnexion.classList.remove('bg-[#eb5545]', 'text-white', 'hover:bg-red-600');
+                btnConnexion.classList.remove('bg-[#eb5545]', 'text-white', 'hover:bg-red-600', 'shadow-md');
             }
-        }
+        });
 
-        pwdInput.addEventListener('input', updatePasswordUI);
-        pwdInput.addEventListener('change', updatePasswordUI);
+        pwdInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                tentativeConnexion();
+            }
+        });
 
         function togglePasswordVisibility() {
-            const eyeIcon = document.getElementById('eye-icon-login');
             if (pwdInput.type === 'password') {
                 pwdInput.type = 'text';
-                eyeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>';
             } else {
                 pwdInput.type = 'password';
-                eyeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>';
             }
         }
 
         function tentativeConnexion() {
             if (pwdInput.value.trim().length > 0) {
-                showLoading(() => { connexionSucces(); });
+                showLoading(() => {
+                    connexionSucces();
+                });
             } else {
-                alert("Veuillez saisir votre mot de passe.");
+                pwdInput.focus();
+                pwdInput.classList.add('border-red-500');
+                setTimeout(() => pwdInput.classList.remove('border-red-500'), 1000);
             }
         }
 
         function connexionSucces() {
             document.getElementById('login-screen').classList.add('hidden');
-            switchTab('dashboard');
-            afficherPromoTravel();
+            document.getElementById('login-screen').classList.remove('flex');
+            switchTab('comptes');
+            setTimeout(() => {
+                afficherPromoTravel();
+            }, 350);
         }
 
         function deconnecter() {
             showLoading(() => {
                 fermerPromoTravel();
                 document.getElementById('login-screen').classList.remove('hidden');
+                document.getElementById('login-screen').classList.add('flex');
                 pwdInput.value = '';
-                updatePasswordUI();
+                pwdInput.dispatchEvent(new Event('input'));
+                const sidebar = document.getElementById('sidebar');
+                if (sidebar && !sidebar.classList.contains('-translate-x-full')) {
+                    sidebar.classList.add('-translate-x-full');
+                    document.getElementById('sidebar-overlay').classList.add('hidden');
+                }
             });
         }
 
-        // --- NAVIGATION DES ONGLETS ---
-        function setActiveNavItem(tabName) {
+        // --- GESTION DES ONGLETS DE LA BARRE INFÉRIEURE ---
+        function mettreAJourBarreNavigation(tabName) {
             const items = [
-                { id: 'nav-btn-dashboard', tab: 'dashboard' },
-                { id: 'nav-btn-comptes', tab: 'comptes' },
-                { id: 'nav-btn-cartes', tab: 'cartes' }
+                { id: 'nav-btn-dashboard', active: tabName === 'dashboard' },
+                { id: 'nav-btn-comptes', active: tabName === 'comptes' || tabName === 'transactions-pro' },
+                { id: 'nav-btn-cartes', active: tabName === 'cartes' }
             ];
 
             items.forEach(item => {
                 const btn = document.getElementById(item.id);
                 if (!btn) return;
-                const svg = btn.querySelector('svg');
-                const label = btn.querySelector('span');
-                const isActive = item.tab === tabName || (tabName === 'transactions-pro' && item.tab === 'comptes');
-
-                btn.classList.toggle('text-[#eb5545]', isActive);
-                btn.classList.toggle('text-gray-400', !isActive);
-
-                if (label) {
-                    label.classList.toggle('font-bold', isActive);
-                    label.classList.toggle('font-medium', !isActive);
-                }
-
-                if (item.id === 'nav-btn-comptes' && svg) {
-                    if (isActive) {
-                        svg.setAttribute('fill', 'currentColor');
-                        svg.removeAttribute('stroke');
-                        svg.innerHTML = '<path d="M20 6H4c-1.1 0-2 .9-2 2v9c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-1 7h-3v-3h3v3zM4 4h14v1H4V4z"/>';
-                    } else {
-                        svg.setAttribute('fill', 'none');
-                        svg.setAttribute('stroke', 'currentColor');
-                        svg.setAttribute('stroke-width', '1.8');
-                        svg.innerHTML = '<rect x="2.5" y="6.5" width="19" height="12" rx="2" stroke-linecap="round" stroke-linejoin="round"/><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 11.5h5v3h-5a1.5 1.5 0 010-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M5 6.5V5a1.5 1.5 0 011.5-1.5h10A1.5 1.5 0 0118 5v1.5"/>';
+                const span = btn.querySelector('span');
+                if (item.active) {
+                    btn.classList.remove('text-gray-400');
+                    btn.classList.add('text-[#eb5545]');
+                    if (span) {
+                        span.classList.remove('font-medium');
+                        span.classList.add('font-bold');
+                    }
+                } else {
+                    btn.classList.add('text-gray-400');
+                    btn.classList.remove('text-[#eb5545]');
+                    if (span) {
+                        span.classList.add('font-medium');
+                        span.classList.remove('font-bold');
                     }
                 }
             });
@@ -2463,73 +2482,149 @@
 
         function switchTab(tabName) {
             showLoading(() => {
-                const contents = document.querySelectorAll('.tab-content');
-                contents.forEach(c => c.classList.remove('active'));
-                
-                const target = document.getElementById('tab-' + tabName);
-                if (target) target.classList.add('active');
-
-                setActiveNavItem(tabName);
+                document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+                const targetTab = document.getElementById(`tab-${tabName}`);
+                if (targetTab) {
+                    targetTab.classList.add('active');
+                }
+                mettreAJourBarreNavigation(tabName);
 
                 const sidebar = document.getElementById('sidebar');
-                const overlay = document.getElementById('sidebar-overlay');
-                if (sidebar && sidebar.classList.contains('translate-x-0') && window.innerWidth < 768) {
-                    sidebar.classList.remove('translate-x-0');
+                if (sidebar && !sidebar.classList.contains('-translate-x-full') && window.innerWidth < 768) {
                     sidebar.classList.add('-translate-x-full');
-                    if (overlay) overlay.classList.add('hidden');
+                    document.getElementById('sidebar-overlay').classList.add('hidden');
                 }
             });
         }
 
+        // --- FONCTIONS AIDE ET SUPPORT & RÉCLAMATIONS ---
         function ouvrirAideEtSupport() {
-            showLoading(() => {
-                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-                const target = document.getElementById('tab-aide-support');
-                if (target) target.classList.add('active');
-
-                const sidebar = document.getElementById('sidebar');
-                const overlay = document.getElementById('sidebar-overlay');
-                if (sidebar && sidebar.classList.contains('translate-x-0') && window.innerWidth < 768) {
-                    sidebar.classList.remove('translate-x-0');
-                    sidebar.classList.add('-translate-x-full');
-                    if (overlay) overlay.classList.add('hidden');
-                }
-            });
+            switchTab('aide-support');
         }
 
         function ouvrirReclamations() {
-            showLoading(() => {
-                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-                const target = document.getElementById('tab-reclamations');
-                if (target) target.classList.add('active');
-            });
+            switchTab('reclamations');
         }
 
         function ouvrirDetailReclamation() {
-            showLoading(() => {
-                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-                const target = document.getElementById('tab-detail-reclamation');
-                if (target) target.classList.add('active');
-            });
+            switchTab('detail-reclamation');
         }
 
+        // --- GESTION MODAL NOTIFICATIONS ---
+        function toggleNotificationsModal() {
+            const modal = document.getElementById('modal-notifications');
+            modal.classList.toggle('hidden');
+            const badge = document.getElementById('notif-badge');
+            if (badge && !modal.classList.contains('hidden')) {
+                badge.classList.add('hidden');
+            }
+        }
+
+        // --- GESTION COMPTE PROFESSIONNEL & TRANSACTIONS ---
         function ouvrirCompteProfessionnel() {
             switchTab('transactions-pro');
         }
 
-        function ouvrirDetailOperation(titre, montant, date, type) {
-            showLoading(() => {
-                document.getElementById('detail-titre').innerText = titre;
-                document.getElementById('detail-montant').innerText = montant;
-                document.getElementById('detail-montant-bas').innerText = montant;
-                document.getElementById('detail-date-valeur').innerText = date;
-                document.getElementById('detail-date-operation').innerText = date;
-                document.getElementById('detail-rib-container').classList.add('hidden');
+        // --- GESTION DÉTAIL D'UNE OPÉRATION ---
+        function ouvrirDetailOperation(titre, montant, date, type, rib = null) {
+            document.getElementById('detail-titre').textContent = titre;
+            const montantEl = document.getElementById('detail-montant');
+            montantEl.textContent = montant;
+            montantEl.className = 'text-3xl font-black tracking-tight ' + (type === 'positive' ? 'text-green-600' : (type === 'negative' ? 'text-red-600' : 'text-gray-900'));
+            
+            document.getElementById('detail-montant-bas').textContent = montant;
+            document.getElementById('detail-date-valeur').textContent = date;
+            document.getElementById('detail-date-operation').textContent = date;
 
-                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-                const target = document.getElementById('view-detail-operation');
-                if (target) target.classList.add('active');
+            const ribContainer = document.getElementById('detail-rib-container');
+            const ribValEl = document.getElementById('detail-rib-valeur');
+            if (rib) {
+                ribValEl.textContent = rib;
+                ribContainer.classList.remove('hidden');
+            } else {
+                ribContainer.classList.add('hidden');
+            }
+
+            showLoading(() => {
+                document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+                document.getElementById('tab-comptes').classList.add('active');
+                document.querySelectorAll('#tab-comptes > *:not(#view-detail-operation)').forEach(el => el.style.display = 'none');
+                
+                const detailView = document.getElementById('view-detail-operation');
+                detailView.classList.add('active');
+                detailView.style.display = 'flex';
             });
+        }
+
+        const originalSwitchTab = switchTab;
+        switchTab = function(tabName) {
+            const detailView = document.getElementById('view-detail-operation');
+            if (detailView) {
+                detailView.classList.remove('active');
+                detailView.style.display = 'none';
+            }
+            document.querySelectorAll('#tab-comptes > *:not(#view-detail-operation)').forEach(el => el.style.display = '');
+            originalSwitchTab(tabName);
+        }
+
+        // --- FONCTION MASQUER / AFFICHER LES SOLDES ---
+        let soldesMasques = false;
+        const soldesOriginaux = [];
+
+        window.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.solde-val').forEach(el => {
+                soldesOriginaux.push(el.innerHTML);
+            });
+            mettreAJourBarreNavigation('comptes');
+        });
+
+        function toggleMaskSoldes() {
+            soldesMasques = !soldesMasques;
+            const elements = document.querySelectorAll('.solde-val');
+            const eyeIcons = [
+                document.getElementById('toggle-eye-icon'),
+                document.getElementById('toggle-eye-icon-cheque'),
+                document.getElementById('toggle-eye-icon-pro')
+            ];
+
+            elements.forEach((el, index) => {
+                if (soldesMasques) {
+                    el.innerHTML = '••••••';
+                } else {
+                    el.innerHTML = soldesOriginaux[index];
+                }
+            });
+
+            eyeIcons.forEach(icon => {
+                if (icon) {
+                    if (soldesMasques) {
+                        icon.classList.add('text-gray-400');
+                        icon.classList.remove('text-appRed');
+                    } else {
+                        icon.classList.remove('text-gray-400');
+                        icon.classList.add('text-appRed');
+                    }
+                }
+            });
+        }
+
+        // --- GESTION SOUS-MENU PAIEMENTS ET TRANSFERTS ---
+        function togglePaiementsMenu() {
+            const submenu = document.getElementById('paiements-submenu');
+            const arrow = document.getElementById('paiements-arrow');
+            submenu.classList.toggle('hidden');
+            arrow.classList.toggle('rotate-180');
+        }
+
+        // --- GESTION DES VUES INTERNES DU VIREMENT ---
+        function switchAppView(viewId) {
+            document.querySelectorAll('#tab-virements .app-view').forEach(view => {
+                view.classList.remove('active');
+            });
+            const targetView = document.getElementById(`view-${viewId}`);
+            if (targetView) {
+                targetView.classList.add('active');
+            }
         }
 
         function switchAppViewWithLoading(viewId) {
@@ -2538,305 +2633,142 @@
             });
         }
 
-        function switchAppView(viewId) {
-            const views = document.querySelectorAll('.app-view');
-            views.forEach(v => v.classList.remove('active'));
-            const target = document.getElementById('view-' + viewId);
-            if (target) target.classList.add('active');
+        function switchCartesTab(tab) {
+            const btnPhys = document.getElementById('btn-cartes-physiques');
+            const btnVirt = document.getElementById('btn-cartes-virtuelles');
+            const contPhys = document.getElementById('container-cartes-physiques');
+            const contVirt = document.getElementById('container-cartes-virtuelles');
+
+            if (tab === 'physiques') {
+                btnPhys.className = 'flex-1 py-2.5 rounded-full text-sm font-bold bg-appRed text-white shadow-sm transition';
+                btnVirt.className = 'flex-1 py-2.5 rounded-full text-sm font-bold text-gray-500 hover:text-gray-800 transition';
+                contPhys.classList.remove('hidden');
+                contVirt.classList.add('hidden');
+            } else {
+                btnVirt.className = 'flex-1 py-2.5 rounded-full text-sm font-bold bg-appRed text-white shadow-sm transition';
+                btnPhys.className = 'flex-1 py-2.5 rounded-full text-sm font-bold text-gray-500 hover:text-gray-800 transition';
+                contVirt.classList.remove('hidden');
+                contPhys.classList.add('hidden');
+            }
         }
 
-        function switchCartesTab(type) {
-            showLoading(() => {
-                const btnPhys = document.getElementById('btn-cartes-physiques');
-                const btnVirt = document.getElementById('btn-cartes-virtuelles');
-                const contPhys = document.getElementById('container-cartes-physiques');
-                const contVirt = document.getElementById('container-cartes-virtuelles');
+        function switchMesVirementsTab(tab) {
+            const btnTraites = document.getElementById('btn-virements-traites');
+            const btnPlanif = document.getElementById('btn-virements-planif');
+            const btnPerm = document.getElementById('btn-virements-perm');
 
-                if (type === 'physiques') {
-                    btnPhys.classList.add('bg-appRed', 'text-white', 'shadow-sm');
-                    btnPhys.classList.remove('text-gray-500');
-                    btnVirt.classList.remove('bg-appRed', 'text-white', 'shadow-sm');
-                    btnVirt.classList.add('text-gray-500');
-                    contPhys.classList.remove('hidden');
-                    contVirt.classList.add('hidden');
-                } else {
-                    btnVirt.classList.add('bg-appRed', 'text-white', 'shadow-sm');
-                    btnVirt.classList.remove('text-gray-500');
-                    btnPhys.classList.remove('bg-appRed', 'text-white', 'shadow-sm');
-                    btnPhys.classList.add('text-gray-500');
-                    contVirt.classList.remove('hidden');
-                    contPhys.classList.add('hidden');
-                }
-            });
-        }
+            const contTraites = document.getElementById('content-virements-traites');
+            const contPlanif = document.getElementById('content-virements-planif');
+            const contPerm = document.getElementById('content-virements-perm');
 
-        function switchMesVirementsTab(type) {
-            showLoading(() => {
-                const btnTraites = document.getElementById('btn-virements-traites');
-                const btnPlanif = document.getElementById('btn-virements-planif');
-                const btnPerm = document.getElementById('btn-virements-perm');
+            btnTraites.className = 'flex-1 py-2 rounded-full text-xs font-bold text-gray-500 hover:text-gray-800 transition text-center truncate';
+            btnPlanif.className = 'flex-1 py-2 rounded-full text-xs font-bold text-gray-500 hover:text-gray-800 transition text-center truncate';
+            btnPerm.className = 'flex-1 py-2 rounded-full text-xs font-bold text-gray-500 hover:text-gray-800 transition text-center truncate';
 
-                const contTraites = document.getElementById('content-virements-traites');
-                const contPlanif = document.getElementById('content-virements-planif');
-                const contPerm = document.getElementById('content-virements-perm');
+            contTraites.classList.add('hidden');
+            contPlanif.classList.add('hidden');
+            contPerm.classList.add('hidden');
 
-                [btnTraites, btnPlanif, btnPerm].forEach(b => {
-                    b.classList.remove('bg-appRed', 'text-white', 'shadow-sm');
-                    b.classList.add('text-gray-500');
-                });
-                [contTraites, contPlanif, contPerm].forEach(c => c.classList.add('hidden'));
-
-                if (type === 'traites') {
-                    btnTraites.classList.add('bg-appRed', 'text-white', 'shadow-sm');
-                    btnTraites.classList.remove('text-gray-500');
-                    contTraites.classList.remove('hidden');
-                } else if (type === 'planif') {
-                    btnPlanif.classList.add('bg-appRed', 'text-white', 'shadow-sm');
-                    btnPlanif.classList.remove('text-gray-500');
-                    contPlanif.classList.remove('hidden');
-                } else if (type === 'perm') {
-                    btnPerm.classList.add('bg-appRed', 'text-white', 'shadow-sm');
-                    btnPerm.classList.remove('text-gray-500');
-                    contPerm.classList.remove('hidden');
-                }
-            });
+            if (tab === 'traites') {
+                btnTraites.className = 'flex-1 py-2 rounded-full text-xs font-bold bg-appRed text-white shadow-sm transition text-center truncate';
+                contTraites.classList.remove('hidden');
+            } else if (tab === 'planif') {
+                btnPlanif.className = 'flex-1 py-2 rounded-full text-xs font-bold bg-appRed text-white shadow-sm transition text-center truncate';
+                contPlanif.classList.remove('hidden');
+            } else if (tab === 'perm') {
+                btnPerm.className = 'flex-1 py-2 rounded-full text-xs font-bold bg-appRed text-white shadow-sm transition text-center truncate';
+                contPerm.classList.remove('hidden');
+            }
         }
 
         function ouvrirDetailVirementEnCours(beneficiaire, montant, date, statut, motif, rib) {
-            showLoading(() => {
-                document.getElementById('dv-montant').innerText = montant;
-                document.getElementById('dv-beneficiaire').innerText = beneficiaire;
-                document.getElementById('dv-beneficiaire-nom').innerText = beneficiaire;
-                document.getElementById('dv-rib').innerText = rib;
-                document.getElementById('dv-montant-bas').innerText = montant;
-                document.getElementById('dv-statut').innerText = statut;
-                document.getElementById('dv-date-initiation').innerText = date;
-                document.getElementById('dv-date-execution').innerText = date;
-                document.getElementById('dv-motif').innerText = motif;
+            document.getElementById('dv-montant').textContent = montant;
+            document.getElementById('dv-montant-bas').textContent = montant;
+            document.getElementById('dv-beneficiaire').textContent = beneficiaire;
+            document.getElementById('dv-beneficiaire-nom').textContent = beneficiaire;
+            document.getElementById('dv-date-initiation').textContent = date;
+            document.getElementById('dv-date-execution').textContent = date;
+            document.getElementById('dv-statut').textContent = statut;
+            document.getElementById('dv-motif').textContent = motif;
+            document.getElementById('dv-rib').textContent = rib;
 
-                switchAppView('detail-virement-cours');
-            });
+            switchAppViewWithLoading('detail-virement-cours');
         }
 
-        let soldesMasques = false;
-        const originalSoldes = [];
-
-        window.addEventListener('DOMContentLoaded', () => {
-            document.querySelectorAll('.solde-val').forEach(el => {
-                originalSoldes.push(el.innerHTML);
-            });
-            setActiveNavItem('dashboard');
-            verifierEtatBoutonContinuer();
-        });
-
-        function toggleMaskSoldes() {
-            soldesMasques = !soldesMasques;
-            const soldeElements = document.querySelectorAll('.solde-val');
-            const eyeIcons = [
-                document.getElementById('toggle-eye-icon'),
-                document.getElementById('toggle-eye-icon-cheque'),
-                document.getElementById('toggle-eye-icon-pro')
-            ];
-
-            if (soldesMasques) {
-                soldeElements.forEach(el => el.innerText = '••••••');
-                eyeIcons.forEach(icon => {
-                    if (icon) icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>';
-                });
-            } else {
-                soldeElements.forEach((el, idx) => {
-                    if (originalSoldes[idx] !== undefined) el.innerHTML = originalSoldes[idx];
-                });
-                eyeIcons.forEach(icon => {
-                    if (icon) icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>';
-                });
-            }
-        }
-
-        function toggleNotificationsModal() {
-            const modal = document.getElementById('modal-notifications');
-            modal.classList.toggle('hidden');
-            const badge = document.getElementById('notif-badge');
-            if (badge) badge.classList.add('hidden');
-        }
-
-        function togglePaiementsMenu() {
-            const submenu = document.getElementById('paiements-submenu');
-            const arrow = document.getElementById('paiements-arrow');
-            submenu.classList.toggle('hidden');
-            arrow.classList.toggle('rotate-180');
-        }
-
-        function toggleMobileMenu() {
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('sidebar-overlay');
-            if (sidebar.classList.contains('-translate-x-full')) {
-                sidebar.classList.remove('-translate-x-full');
-                sidebar.classList.add('translate-x-0');
-                overlay.classList.remove('hidden');
-            } else {
-                sidebar.classList.add('-translate-x-full');
-                sidebar.classList.remove('translate-x-0');
-                overlay.classList.add('hidden');
-            }
-        }
+        // --- GESTION SÉLECTION COMPTE ÉMETTEUR ---
+        let compteActuel = 'compte-pro';
 
         function toggleCompteModal() {
             const modal = document.getElementById('modal-choix-compte');
             modal.classList.toggle('hidden');
         }
 
-        let compteEmetteurActuel = 'compte-pro';
-        let beneficiaireSelectionne = null;
-
-        function verifierEtatBoutonContinuer() {
-            const btn = document.getElementById('btn-continuer');
-            const warningBanner = document.getElementById('dgi-warning-banner');
-            const estProBloque = (compteEmetteurActuel === 'compte-pro');
-
-            if (warningBanner) {
-                warningBanner.classList.toggle('hidden', !estProBloque);
-            }
-
-            if (estProBloque) {
-                btn.disabled = true;
-                btn.classList.remove('bg-[#eb5545]', 'text-white', 'hover:bg-red-600', 'shadow-md', 'cursor-pointer');
-                btn.classList.add('bg-gray-200', 'text-gray-400', 'cursor-not-allowed');
-                return;
-            }
-
-            if (beneficiaireSelectionne) {
-                btn.disabled = false;
-                btn.classList.remove('bg-gray-200', 'text-gray-400', 'cursor-not-allowed');
-                btn.classList.add('bg-[#eb5545]', 'text-white', 'hover:bg-red-600', 'shadow-md', 'cursor-pointer');
-            } else {
-                btn.disabled = true;
-                btn.classList.remove('bg-[#eb5545]', 'text-white', 'hover:bg-red-600', 'shadow-md', 'cursor-pointer');
-                btn.classList.add('bg-gray-200', 'text-gray-400', 'cursor-not-allowed');
-            }
-        }
-
-        function selectionnerCompte(id, titre, rib, solde, initiale, bgClass) {
-            compteEmetteurActuel = id;
-            document.getElementById('emetteur-title').innerText = titre;
-            document.getElementById('emetteur-rib').innerText = rib;
-            document.getElementById('emetteur-solde').innerText = solde;
-
-            const iconEl = document.getElementById('emetteur-icon-bg');
-            iconEl.innerText = initiale;
-            iconEl.className = `w-11 h-11 rounded-xl ${bgClass} text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0`;
-
+        function selectionnerCompte(key, title, rib, solde, initiales, bgColorClass) {
+            compteActuel = key;
+            document.getElementById('emetteur-title').textContent = title;
+            document.getElementById('emetteur-rib').textContent = rib;
             const soldeEl = document.getElementById('emetteur-solde');
-            if (id === 'compte-cheque') {
-                soldeEl.className = 'text-sm font-extrabold text-appRed mt-1';
+            soldeEl.textContent = solde;
+            soldeEl.className = 'text-sm font-extrabold mt-1 ' + (key === 'compte-pro' ? 'text-blue-600' : 'text-green-600');
+
+            const iconBg = document.getElementById('emetteur-icon-bg');
+            iconBg.className = `w-11 h-11 rounded-xl text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0 ${bgColorClass}`;
+            iconBg.textContent = initiales;
+
+            const banner = document.getElementById('dgi-warning-banner');
+            if (key === 'compte-pro') {
+                banner.classList.remove('hidden');
             } else {
-                soldeEl.className = 'text-sm font-extrabold text-blue-600 mt-1';
+                banner.classList.add('hidden');
             }
 
-            verifierEtatBoutonContinuer();
             toggleCompteModal();
+            mettreAJourBoutonContinuer();
         }
+
+        // --- GESTION BÉNÉFICIAIRES ---
+        let beneficiaireSelectionne = null;
 
         function selectBeneficiaire(nom, rib, initiales, bgClass) {
             beneficiaireSelectionne = { nom, rib, initiales, bgClass };
-            showLoading(() => {
-                const container = document.getElementById('virement-beneficiaire-container');
-                container.innerHTML = `
-                    <div onclick="switchAppViewWithLoading('beneficiaires')" class="bg-white border border-appRed/40 shadow-[0_2px_12px_rgba(0,0,0,0.06)] rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:border-attijariOrange transition">
-                        <div class="flex items-center space-x-3.5">
-                            <div class="w-11 h-11 rounded-full ${bgClass} text-white flex items-center justify-center font-bold text-sm shrink-0">
-                                ${initiales}
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-gray-900 text-sm">${nom}</h4>
-                                <p class="text-xs text-gray-400 font-mono mt-0.5">RIB: <span class="text-gray-700">${rib}</span></p>
-                            </div>
-                        </div>
-                        <div class="text-appRed">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+            const container = document.getElementById('virement-beneficiaire-container');
+            container.innerHTML = `
+                <div onclick="switchAppViewWithLoading('beneficiaires')" class="bg-white border border-attijariOrange shadow-[0_2px_12px_rgba(0,0,0,0.06)] rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:bg-orange-50/20 transition">
+                    <div class="flex items-center space-x-3.5">
+                        <div class="w-11 h-11 rounded-full ${bgClass} text-white flex items-center justify-center font-bold text-sm shrink-0">${initiales}</div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 text-sm">${nom}</h4>
+                            <p class="text-xs text-gray-400 font-mono mt-0.5">${rib}</p>
                         </div>
                     </div>
-                `;
-                verifierEtatBoutonContinuer();
-                switchAppView('etape1-virement');
-            });
+                    <div class="text-appRed font-bold text-xs underline">Changer</div>
+                </div>
+            `;
+            switchAppViewWithLoading('etape1-virement');
+            mettreAJourBoutonContinuer();
+        }
+
+        function mettreAJourBoutonContinuer() {
+            const btn = document.getElementById('btn-continuer');
+            if (beneficiaireSelectionne && compteActuel !== 'compte-pro') {
+                btn.disabled = false;
+                btn.className = 'w-full bg-[#eb5545] text-white font-extrabold py-4 rounded-2xl text-[15px] shadow-md hover:bg-red-600 transition cursor-pointer';
+            } else {
+                btn.disabled = true;
+                btn.className = 'w-full bg-gray-200 text-gray-400 font-extrabold py-4 rounded-2xl text-[15px] cursor-not-allowed transition';
+            }
         }
 
         function verifierEtContinuer() {
-            if (compteEmetteurActuel === 'compte-pro') {
+            if (!beneficiaireSelectionne) {
+                alert('Veuillez d\'abord choisir un bénéficiaire.');
                 return;
             }
-            if (!beneficiaireSelectionne) {
-                alert("Veuillez d'abord choisir ou ajouter un bénéficiaire.");
+            if (compteActuel === 'compte-pro') {
+                alert('Les virements depuis ce compte professionnel sont suspendus en attendant la confirmation de la DGI.');
                 return;
             }
             switchAppViewWithLoading('etape2-virement');
-        }
-
-        function preparerEtape4() {
-            const montantInput = document.getElementById('input-montant').value.trim() || '1,00';
-            const dateExecInput = document.getElementById('input-date-execution').value.trim() || '14/10/2026';
-            
-            document.getElementById('conf-montant').innerText = montantInput.includes('DH') ? montantInput : `${montantInput} DH`;
-            document.getElementById('conf-date-execution').innerText = dateExecInput;
-            
-            const ribEmetteurText = document.getElementById('emetteur-rib').innerText;
-            document.getElementById('conf-rib-emetteur').innerText = ribEmetteurText;
-            
-            const nomBenef = beneficiaireSelectionne ? beneficiaireSelectionne.nom : 'WAHBI AMMAR';
-            document.getElementById('conf-beneficiaire').innerText = nomBenef;
-        }
-
-        function validerVirementFinal() {
-            const montantText = document.getElementById('conf-montant').innerText;
-            const nomBenef = document.getElementById('conf-beneficiaire').innerText;
-            
-            document.getElementById('recu-montant').innerText = montantText;
-            document.getElementById('recu-message').innerText = `Votre virement à ${nomBenef} a été pris en charge.`;
-
-            switchAppViewWithLoading('attijari-secure');
-            resetPin();
-        }
-
-        let currentPin = "";
-
-        function resetPin() {
-            currentPin = "";
-            for (let i = 0; i < 6; i++) {
-                const cell = document.getElementById('pin-' + i);
-                if (cell) cell.innerText = "";
-            }
-        }
-
-        function appendPin(digit) {
-            if (currentPin.length < 6) {
-                currentPin += digit;
-                updatePinDisplay();
-            }
-        }
-
-        function deletePin() {
-            if (currentPin.length > 0) {
-                currentPin = currentPin.slice(0, -1);
-                updatePinDisplay();
-            }
-        }
-
-        function updatePinDisplay() {
-            for (let i = 0; i < 6; i++) {
-                const cell = document.getElementById('pin-' + i);
-                if (cell) {
-                    cell.innerText = i < currentPin.length ? "●" : "";
-                }
-            }
-        }
-
-        function confirmerCodePin() {
-            if (currentPin.length < 6) {
-                alert("Veuillez saisir les 6 chiffres de votre code PIN.");
-                return;
-            }
-            switchAppViewWithLoading('recu-succes');
         }
 
         function enregistrerNouveauBeneficiaire() {
@@ -2845,18 +2777,97 @@
             const rib = document.getElementById('input-rib').value.trim();
 
             if (!nom || !prenom || !rib) {
-                alert("Veuillez remplir tous les champs obligatoires.");
+                alert('Veuillez remplir le nom, prénom et RIB du bénéficiaire.');
                 return;
             }
 
-            const nomComplet = `${nom} ${prenom}`.toUpperCase();
-            const initiales = `${nom.charAt(0)}${prenom.charAt(0)}`.toUpperCase();
+            const nomComplet = `${nom.toUpperCase()} ${prenom.toUpperCase()}`;
+            const initiales = (nom[0] + prenom[0]).toUpperCase();
+            selectBeneficiaire(nomComplet, rib, initiales, 'bg-purple-600');
+        }
 
-            showLoading(() => {
-                selectBeneficiaire(nomComplet, rib, initiales, 'bg-[#00a884]');
-                document.getElementById('input-nom').value = '';
-                document.getElementById('input-prenom').value = '';
-                document.getElementById('input-rib').value = '';
+        // --- PRÉPARATION DE L'ÉTAPE 4 (CONFIRMATION) ---
+        function preparerEtape4() {
+            const montant = document.getElementById('input-montant').value || '1,00';
+            const dateExec = document.getElementById('input-date-execution').value || '14/10/2026';
+
+            document.getElementById('conf-montant').textContent = `${montant} DH`;
+            document.getElementById('conf-rib-emetteur').textContent = '000713N300400592';
+            document.getElementById('conf-beneficiaire').textContent = beneficiaireSelectionne ? beneficiaireSelectionne.nom : 'WAHBI AMMAR';
+            document.getElementById('conf-date-initiation').textContent = '15/10/2026';
+            document.getElementById('conf-date-execution').textContent = dateExec;
+        }
+
+        // --- VALIDATION DU VIREMENT & CODE PIN ---
+        let pinCode = [];
+
+        function validerVirementFinal() {
+            pinCode = [];
+            updatePinDisplay();
+            switchAppViewWithLoading('attijari-secure');
+        }
+
+        function appendPin(digit) {
+            if (pinCode.length < 6) {
+                pinCode.push(digit);
+                updatePinDisplay();
+            }
+        }
+
+        function deletePin() {
+            if (pinCode.length > 0) {
+                pinCode.pop();
+                updatePinDisplay();
+            }
+        }
+
+        function updatePinDisplay() {
+            for (let i = 0; i < 6; i++) {
+                const box = document.getElementById(`pin-${i}`);
+                if (i < pinCode.length) {
+                    box.textContent = pinCode[i];
+                    box.className = 'w-11 h-12 rounded-xl border-2 border-appRed flex items-center justify-center font-black text-2xl text-gray-900 bg-red-50/30 shadow-sm';
+                } else {
+                    box.textContent = '';
+                    box.className = 'w-11 h-12 rounded-xl border-2 border-gray-200 flex items-center justify-center font-bold text-2xl text-gray-800 bg-white shadow-sm';
+                }
+            }
+        }
+
+        function confirmerCodePin() {
+            if (pinCode.length !== 6) {
+                alert('Veuillez saisir les 6 chiffres de votre code PIN.');
+                return;
+            }
+
+            const montant = document.getElementById('input-montant').value || '1,00';
+            const nomBenef = beneficiaireSelectionne ? beneficiaireSelectionne.nom : 'WAHBI AMMAR';
+
+            document.getElementById('recu-montant').textContent = `${montant} DH`;
+            document.getElementById('recu-message').textContent = `Votre virement à ${nomBenef} a été pris en charge.`;
+
+            switchAppViewWithLoading('recu-succes');
+        }
+
+        // --- GESTION MENU MOBILE ---
+        function toggleMobileMenu() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            const isClosed = sidebar.classList.contains('-translate-x-full');
+
+            if (isClosed) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        // --- ENREGISTREMENT DU SERVICE WORKER POUR PWA ---
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(err => console.log('ServiceWorker non enregistré:', err));
             });
         }
     </script>
